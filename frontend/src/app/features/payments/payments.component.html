@@ -1,0 +1,275 @@
+<h1 class="page-title">
+
+  Payments
+
+</h1>
+
+<p class="page-subtitle">
+
+  Manage your credit card payments.
+
+</p>
+
+@if(loading()){
+
+<div class="loading">
+
+  <mat-spinner diameter="60"></mat-spinner>
+
+</div>
+
+} @else {
+
+<div class="top-cards">
+
+  <mat-card class="summary-card">
+
+    <mat-icon>
+
+      account_balance_wallet
+
+    </mat-icon>
+
+    <div>
+
+      <span>
+
+        Outstanding Balance
+
+      </span>
+
+      <h2>
+
+        ₹{{outstandingBalance() | number}}
+
+      </h2>
+
+    </div>
+
+  </mat-card>
+
+  <mat-card class="summary-card available">
+
+    <mat-icon>
+
+      savings
+
+    </mat-icon>
+
+    <div>
+
+      <span>
+
+        Available Credit
+
+      </span>
+
+      <h2>
+
+        ₹{{availableCredit() | number}}
+
+      </h2>
+
+    </div>
+
+  </mat-card>
+
+</div>
+
+<mat-card class="card-selector">
+
+  <div class="selector-header">
+
+    <h2>
+
+      Select Card
+
+    </h2>
+
+    <button mat-raised-button color="primary" (click)="makePayment()">
+
+      <mat-icon>
+
+        payments
+
+      </mat-icon>
+
+      Make Payment
+
+    </button>
+
+  </div>
+
+  <div class="cards">
+
+    @for(card of cards(); track card.id){
+
+    <div class="card-item" [class.selected]="card.id===selectedCardId()" (click)="selectCard(card.id)">
+
+      <h3>
+
+        **** {{card.cardNumber.slice(-4)}}
+
+      </h3>
+
+      <small>
+
+        {{card.cardType}}
+
+      </small>
+
+    </div>
+
+    }
+
+  </div>
+
+</mat-card>
+
+<mat-card class="history-card">
+
+  <div class="history-header">
+
+    <h2>
+
+      Payment History
+
+    </h2>
+
+    <button mat-stroked-button (click)="exportCsv()">
+
+      <mat-icon>
+
+        download
+
+      </mat-icon>
+
+      Export
+
+    </button>
+
+  </div>
+
+  @if(filteredPayments().length===0){
+
+  <div class="empty">
+
+    <mat-icon>
+
+      payments
+
+    </mat-icon>
+
+    <h2>
+
+      No Payments Found
+
+    </h2>
+
+    <p>
+
+      Payments will appear here.
+
+    </p>
+
+  </div>
+
+  } @else {
+
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th>
+
+          Card
+
+        </th>
+
+        <th>
+
+          Amount
+
+        </th>
+
+        <th>
+
+          Remaining Balance
+
+        </th>
+
+        <th>
+
+          Available Credit
+
+        </th>
+
+        <th>
+
+          Date
+
+        </th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      @for(payment of filteredPayments(); track payment.id){
+
+      <tr>
+
+        <td>
+
+          **** {{payment.cardId}}
+
+        </td>
+
+        <td class="amount">
+
+          ₹{{payment.amount | number}}
+
+        </td>
+
+        <td>
+
+          ₹{{payment.remainingBalance | number}}
+
+        </td>
+
+        <td>
+
+          ₹{{payment.availableCredit | number}}
+
+        </td>
+
+        <td>
+
+          {{payment.paymentTime | date:'dd MMM yyyy'}}
+
+          <br>
+
+          <small>
+
+            {{payment.paymentTime | date:'hh:mm a'}}
+
+          </small>
+
+        </td>
+
+      </tr>
+
+      }
+
+    </tbody>
+
+  </table>
+
+  }
+
+</mat-card>
+
+}

@@ -1,0 +1,128 @@
+<header>
+  <div>
+    <h2>{{ greeting() }}, {{ session.getCurrentUser()?.username }} 👋</h2>
+    <p>Monitor your cards, spending and fraud alerts.</p>
+  </div>
+
+  <div class="right">
+
+    <button mat-icon-button class="notification-btn" [matMenuTriggerFor]="notificationMenu">
+
+      <mat-icon [matBadge]="notificationState.unreadCount()" [matBadgeHidden]="notificationState.unreadCount()===0"
+        matBadgeColor="warn">
+
+        notifications
+
+      </mat-icon>
+
+    </button>
+
+    <mat-menu #notificationMenu="matMenu">
+
+      <div class="menu-title">
+        Notifications
+      </div>
+
+      <mat-divider></mat-divider>
+
+      @if(latestNotifications().length===0){
+
+      <div class="empty">
+
+        <mat-icon>notifications_off</mat-icon>
+
+        <p>No Notifications</p>
+
+      </div>
+
+      } @else {
+
+      @for(notification of latestNotifications(); track notification.id){
+
+      <button mat-menu-item (click)="openNotification(notification)">
+
+        <mat-icon>
+
+          {{
+          notification.type === 'PAYMENT'
+          ? 'payments'
+          : notification.type === 'CARD_CREATED'
+          ? 'credit_card'
+          : notification.type === 'CARD_BLOCKED'
+          ? 'block'
+          : notification.type === 'CARD_ACTIVATED'
+          ? 'check_circle'
+          : notification.type === 'TRANSACTION'
+          ? 'receipt_long'
+          : notification.type === 'FRAUD_ALERT'
+          ? 'warning'
+          : notification.type === 'FRAUD_APPROVED'
+          ? 'verified'
+          : notification.type === 'FRAUD_REJECTED'
+          ? 'gpp_bad'
+          : 'notifications'
+          }}
+
+        </mat-icon>
+
+        <div class="notification-content">
+
+          <strong>{{notification.title}}</strong>
+
+          <small>{{notification.message}}</small>
+
+        </div>
+
+      </button>
+
+      }
+
+      <mat-divider></mat-divider>
+
+      <button mat-menu-item (click)="viewAllNotifications()">
+
+        <mat-icon>open_in_new</mat-icon>
+
+        View All Notifications
+
+      </button>
+
+      }
+
+    </mat-menu>
+
+    <button mat-button class="profile-btn" [matMenuTriggerFor]="profileMenu">
+
+      <mat-icon>account_circle</mat-icon>
+
+      {{session.getCurrentUser()?.username}}
+
+    </button>
+
+    <mat-menu #profileMenu="matMenu">
+
+      <div class="profile-box">
+
+        <h3>{{session.getCurrentUser()?.username}}</h3>
+
+        <p>{{session.getCurrentUser()?.email}}</p>
+
+        <span>{{session.getCurrentUser()?.role}}</span>
+
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <button mat-menu-item (click)="logout()">
+
+        <mat-icon>logout</mat-icon>
+
+        Logout
+
+      </button>
+
+    </mat-menu>
+
+  </div>
+
+</header>

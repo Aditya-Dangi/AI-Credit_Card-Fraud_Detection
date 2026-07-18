@@ -1,0 +1,80 @@
+h1 {
+  margin-bottom: 5px;
+}
+
+p {
+  color: #64748b;
+
+  margin-bottom: 30px;
+}
+
+.stats {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 25px;
+}
+.chart-container{
+
+  margin-top:35px;
+}
+
+mat-card{
+
+  padding:25px;
+
+  border-radius:20px;
+
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+.recent-card{
+  margin-top:24px;
+  border-radius:20px;
+  padding:24px;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th{
+  text-align:left;
+  padding:16px;
+  color:#64748b;
+}
+
+td{
+  padding:16px;
+  border-top:1px solid #e2e8f0;
+}
+
+.status{
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.success{
+  background:#DCFCE7;
+  color:#15803D;
+}
+
+.failed{
+  background:#FEE2E2;
+  color:#DC2626;
+}
+
+.fraud{
+  background:#FEF3C7;
+  color:#B45309;
+}

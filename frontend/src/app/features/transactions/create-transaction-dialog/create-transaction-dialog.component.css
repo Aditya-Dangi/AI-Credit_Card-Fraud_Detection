@@ -1,0 +1,62 @@
+mat-form-field {
+  width: 100%;
+
+  margin-top: 16px;
+}
+
+.card-info {
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 12px;
+
+  padding: 16px;
+
+  margin-bottom: 16px;
+}
+
+.card-info div {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin: 8px 0;
+}
+
+.card-info strong {
+  color: #475569;
+}
+
+.card-info span {
+  font-weight: 600;
+
+  color: #0f172a;
+}
+
+mat-dialog-content {
+  min-width: 420px;
+}
+
+h2 {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+.mat-mdc-raised-button {
+  min-width: 190px;
+}
+
+.mat-mdc-raised-button .mdc-button__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mat-mdc-raised-button mat-spinner {
+  width: 18px !important;
+  height: 18px !important;
+}

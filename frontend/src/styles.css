@@ -1,0 +1,93 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, Roboto, 'Helvetica Neue', sans-serif;
+  background: #f4f7fc;
+  color: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  padding: 32px;
+}
+
+.page-title {
+  font-size: 34px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.page-subtitle {
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.section {
+  margin-top: 32px;
+}
+
+.card-shadow {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+.notification-panel {
+  min-width: 430px !important;
+  width: 430px !important;
+  max-width: 430px !important;
+}
+
+.notification-panel .mat-mdc-menu-content {
+  padding: 0 !important;
+}
+
+.notification-panel .mat-mdc-menu-item {
+  min-height: 82px !important;
+  padding: 16px 18px !important;
+  align-items: flex-start !important;
+}
+
+.notification-panel .mat-icon {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+  margin-top: 8px;
+}
+
+.notification-panel .notification-content {
+  width: 320px;
+  margin-left: 14px;
+}
+
+.notification-panel .notification-content strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.notification-panel .notification-content small {
+  display: block;
+  margin-top: 4px;
+  white-space: normal;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.notification-panel .menu-title {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 18px 22px;
+}
+
+.notification-panel .empty {
+  width: 430px;
+  padding: 45px 25px;
+}
+#mat-menu-panel-0{
+  width:550px !important;
+  min-width:550px !important;
+  max-width:550px !important;
+  height: 590px !important;
+}

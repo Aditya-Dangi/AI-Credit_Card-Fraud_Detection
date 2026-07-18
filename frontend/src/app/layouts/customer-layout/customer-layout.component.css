@@ -1,0 +1,29 @@
+.layout{
+
+  min-height:100vh;
+
+  background:#F4F7FC;
+
+}
+
+.content{
+
+  margin-left:270px;
+
+  min-height:100vh;
+
+  display:flex;
+
+  flex-direction:column;
+
+}
+
+.page{
+
+  flex:1;
+
+  padding:110px 24px 24px;
+
+  overflow-y:auto;
+
+}

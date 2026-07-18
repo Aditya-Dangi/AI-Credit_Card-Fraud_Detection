@@ -1,0 +1,99 @@
+<h1>
+  Good Evening, {{ session.getCurrentUser()?.username }} 👋
+</h1>
+
+<p>
+  Monitor your cards, spending and fraud alerts.
+</p>
+<div class="stats">
+
+  <app-stat-card icon="credit_card" title="Total Cards" [value]="dashboard()?.totalCards?.toString() ?? '0'">
+  </app-stat-card>
+
+  <app-stat-card icon="account_balance_wallet" title="Available Credit"
+    [value]="'₹' + (dashboard()?.availableCredit ?? 0)">
+  </app-stat-card>
+
+  <app-stat-card icon="payments" title="Current Balance" [value]="'₹' + (dashboard()?.currentBalance ?? 0)">
+  </app-stat-card>
+
+  <app-stat-card icon="warning" title="Pending Alerts" [value]="dashboard()?.pendingAlerts?.toString() ?? '0'">
+  </app-stat-card>
+
+</div>
+<div class="chart-container">
+  <mat-card>
+    <h2>
+      Monthly Spending
+    </h2>
+    <app-chart [data]="monthlyData()" [categories]="months()">
+    </app-chart>
+  </mat-card>
+
+</div>
+<mat-card class="recent-card">
+
+  <div class="header">
+
+    <h2>Recent Transactions</h2>
+
+    <button mat-button disabled>
+      View All
+    </button>
+
+  </div>
+
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th>Merchant</th>
+
+        <th>Amount</th>
+
+        <th>Status</th>
+
+        <th>Date</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      @for(transaction of transactions();track transaction.id){
+
+      <tr>
+
+        <td>{{transaction.merchantName}}</td>
+
+        <td>₹{{transaction.amount}}</td>
+
+        <td>
+
+          <span class="status" [class.success]="transaction.status==='SUCCESS'"
+            [class.failed]="transaction.status==='FAILED'" [class.fraud]="transaction.status==='FRAUD_DETECTED'">
+
+            {{transaction.status}}
+
+          </span>
+
+        </td>
+
+        <td>
+
+          {{transaction.transactionTime | date:'mediumDate'}}
+
+        </td>
+
+      </tr>
+
+      }
+
+    </tbody>
+
+  </table>
+
+</mat-card>

@@ -1,0 +1,101 @@
+<div class="page-header">
+
+  <div class="page-title">
+
+    <h1>My Cards</h1>
+
+    <p>Manage your AI secured credit cards.</p>
+
+  </div>
+
+  <button
+    mat-raised-button
+    color="primary"
+    class="create-btn"
+    (click)="openCreateDialog()">
+    <mat-icon>add</mat-icon>Create Card
+  </button>
+
+</div>
+
+@if(cards().length === 0){
+
+<div class="empty-state">
+
+  <mat-icon class="empty-icon">
+
+    credit_card_off
+
+  </mat-icon>
+
+  <h2>No Credit Cards Yet</h2>
+
+  <p>
+
+    Create your first AI secured credit card to start making
+    transactions, monitor spending, receive fraud alerts and
+    manage payments from one dashboard.
+
+  </p>
+
+  <button mat-raised-button color="primary" (click)="openCreateDialog()">
+
+    <mat-icon>add</mat-icon>
+
+    Create Your First Card
+
+  </button>
+
+  <div class="features">
+
+    <div class="feature">
+
+      <mat-icon>verified_user</mat-icon>
+
+      AI Fraud Detection
+
+    </div>
+
+    <div class="feature">
+
+      <mat-icon>notifications_active</mat-icon>
+
+      Real-time Notifications
+
+    </div>
+
+    <div class="feature">
+
+      <mat-icon>analytics</mat-icon>
+
+      Spending Analytics
+
+    </div>
+
+    <div class="feature">
+
+      <mat-icon>security</mat-icon>
+
+      Secure Payments
+
+    </div>
+
+  </div>
+
+</div>
+
+}@else{
+
+<div class="cards">
+
+  @for(card of cards(); track card.id){
+
+  <app-credit-card [card]="card" [loading]="loadingCardId() === card.id" (block)="blockCard(card.id)"
+    (activate)="activateCard(card.id)" (details)="viewCard(card)">
+  </app-credit-card>
+
+  }
+
+</div>
+
+}

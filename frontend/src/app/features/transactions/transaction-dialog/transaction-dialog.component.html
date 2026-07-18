@@ -1,0 +1,162 @@
+<h2 mat-dialog-title>
+
+  Transaction Details
+
+</h2>
+
+<mat-dialog-content>
+
+  <div class="top">
+
+    <div>
+
+      <span class="label">
+
+        Merchant
+
+      </span>
+
+      <h2>
+
+        {{transaction.merchantName}}
+
+      </h2>
+
+    </div>
+
+    <div class="amount">
+
+      ₹{{transaction.amount | number}}
+
+    </div>
+
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <div class="grid">
+
+    <div class="item">
+
+      <span>
+
+        Transaction ID
+
+      </span>
+
+      <strong>
+
+        #{{transaction.id}}
+
+      </strong>
+
+    </div>
+
+    <div class="item">
+
+      <span>
+
+        Card ID
+
+      </span>
+
+      <strong>
+
+        #{{transaction.cardId}}
+
+      </strong>
+
+    </div>
+
+    <div class="item">
+
+      <span>
+
+        Country
+
+      </span>
+
+      <strong>
+
+        {{transaction.country}}
+
+      </strong>
+
+    </div>
+
+    <div class="item">
+
+      <span>
+
+        Status
+
+      </span>
+
+      <span class="status" [class.success]="transaction.status==='SUCCESS'"
+        [class.failed]="transaction.status==='FAILED'" [class.fraud]="transaction.status==='FRAUD_DETECTED'">
+
+        {{transaction.status}}
+
+      </span>
+
+    </div>
+
+    <div class="item">
+
+      <span>
+
+        Date
+
+      </span>
+
+      <strong>
+
+        {{transaction.transactionTime | date:'dd MMM yyyy, hh:mm a'}}
+
+      </strong>
+
+    </div>
+
+  </div>
+
+  @if(transaction.fraudReason){
+
+  <div class="fraud-box">
+
+    <mat-icon>
+
+      warning
+
+    </mat-icon>
+
+    <div>
+
+      <h3>
+
+        Fraud Reason
+
+      </h3>
+
+      <p>
+
+        {{transaction.fraudReason}}
+
+      </p>
+
+    </div>
+
+  </div>
+
+  }
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button mat-button mat-dialog-close>
+
+    Close
+
+  </button>
+
+</mat-dialog-actions>

@@ -1,0 +1,96 @@
+<div class="login-container">
+
+  <mat-card class="login-card">
+
+    <h1>AI Credit Card Fraud Detection</h1>
+
+    <p class="subtitle">
+      Welcome Back 👋
+    </p>
+
+    <p class="description">
+      Sign in to continue managing your credit cards and fraud alerts.
+    </p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Email Address</mat-label>
+
+        <input matInput type="email" autocomplete="email" autofocus formControlName="email">
+
+        @if(loginForm.controls.email.hasError('required')){
+
+        <mat-error>
+          Email is required
+        </mat-error>
+
+        }
+
+        @if(loginForm.controls.email.hasError('email')){
+
+        <mat-error>
+          Enter a valid email address
+        </mat-error>
+
+        }
+
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Password</mat-label>
+
+        <input matInput [type]="hidePassword ? 'password' : 'text'" autocomplete="current-password"
+          formControlName="password">
+
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword=!hidePassword">
+
+          <mat-icon>
+            {{hidePassword ? 'visibility_off' : 'visibility'}}
+          </mat-icon>
+
+        </button>
+
+        @if(loginForm.controls.password.hasError('required')){
+
+        <mat-error>
+          Password is required
+        </mat-error>
+
+        }
+
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" class="login-btn" type="submit" [disabled]="loading()">
+
+        @if(loading()){
+
+        <mat-spinner diameter="20"></mat-spinner>
+
+        } @else {
+
+        Login
+
+        }
+
+      </button>
+
+    </form>
+
+    <p class="register-text">
+
+      Don't have an account?
+
+      <a routerLink="/register">
+
+        Register
+
+      </a>
+
+    </p>
+
+  </mat-card>
+
+</div>

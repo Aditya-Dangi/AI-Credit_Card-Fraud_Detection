@@ -1,0 +1,61 @@
+<mat-card class="credit-card" [ngClass]="getCardClass()" [style.--tilt-x.deg]="rx()" [style.--tilt-y.deg]="ry()"
+  [style.--glow-x.%]="glowX()" [style.--glow-y.%]="glowY()" (mousemove)="onMouseMove($event)"
+  (mouseleave)="onMouseLeave()">
+  <div class="card-bg">
+    <div class="card-pattern"></div>
+    <div class="card-glow"></div>
+  </div>
+
+  <div class="top">
+    <div class="brand">
+      <span class="bank-name">AI BANK</span>
+      <span class="status-pill" [class.active]="card().status === 'ACTIVE'">
+        <span class="status-dot"></span>
+        {{ card().status === 'ACTIVE' ? 'ACTIVE' : 'BLOCKED' }}
+      </span>
+    </div>
+    <span class="network">{{ card().cardType }}</span>
+  </div>
+
+  <div class="chip"></div>
+
+  <div class="number">
+    <span class="group">****</span>
+    <span class="group">****</span>
+    <span class="group">****</span>
+    <span class="group last">{{ card().cardNumber.slice(-4) }}</span>
+  </div>
+
+  <div class="bottom">
+    <div>
+      <small>Card Holder</small>
+      <h4>{{ card().holderName }}</h4>
+    </div>
+    <div class="valid-thru">
+      <small>Valid Thru</small>
+      <h4>{{ card().expiryDate }}</h4>
+    </div>
+  </div>
+
+  <div class="credit">
+    <small>Available Credit</small>
+    <div class="credit-amount">₹{{ card().availableCredit | number }}</div>
+  </div>
+
+  <div class="actions">
+    <button mat-stroked-button class="btn-ghost" [disabled]="loading()" (click)="details.emit()">
+      Details
+    </button>
+    @if(card().status === 'ACTIVE'){
+    <button mat-raised-button class="btn-solid btn-warn" [disabled]="loading()" (click)="block.emit()">
+      <span class="btn-label" [class.hidden]="loading()">Block</span>
+      @if(loading()){ <span class="btn-spinner"></span> }
+    </button>
+    } @else {
+    <button mat-raised-button class="btn-solid btn-primary" [disabled]="loading()" (click)="activate.emit()">
+      <span class="btn-label" [class.hidden]="loading()">Activate</span>
+      @if(loading()){ <span class="btn-spinner"></span> }
+    </button>
+    }
+  </div>
+</mat-card>

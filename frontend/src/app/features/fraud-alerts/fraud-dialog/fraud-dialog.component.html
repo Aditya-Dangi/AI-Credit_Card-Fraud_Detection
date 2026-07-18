@@ -1,0 +1,197 @@
+<h2 mat-dialog-title>
+
+  Fraud Analysis Report
+
+</h2>
+
+<mat-dialog-content>
+
+  <div class="top">
+
+    <div>
+
+      <span>
+
+        AI Risk Score
+
+      </span>
+
+      <h1>
+
+        {{alert.riskScore}}%
+
+      </h1>
+
+    </div>
+
+    <div class="risk-level" [ngClass]="alert.aiRiskLevel.toLowerCase()">
+
+      {{alert.aiRiskLevel}}
+
+    </div>
+
+  </div>
+
+  <mat-progress-bar mode="determinate" [value]="alert.riskScore">
+
+  </mat-progress-bar>
+
+  <div class="grid">
+
+    <div>
+
+      <label>
+
+        User ID
+
+      </label>
+
+      <strong>
+
+        {{alert.userId}}
+
+      </strong>
+
+    </div>
+
+    <div>
+
+      <label>
+
+        Card ID
+
+      </label>
+
+      <strong>
+
+        {{alert.cardId}}
+
+      </strong>
+
+    </div>
+
+    <div>
+
+      <label>
+
+        Transaction ID
+
+      </label>
+
+      <strong>
+
+        {{alert.transactionId}}
+
+      </strong>
+
+    </div>
+
+    <div>
+
+      <label>
+
+        AI Model
+
+      </label>
+
+      <strong>
+
+        {{alert.aiModel}}
+
+      </strong>
+
+    </div>
+
+    <div>
+
+      <label>
+
+        Confidence
+
+      </label>
+
+      <strong>
+
+        {{alert.aiConfidence}}%
+
+      </strong>
+
+    </div>
+
+    <div>
+
+      <label>
+
+        Review Status
+
+      </label>
+
+      <strong>
+
+        {{alert.reviewStatus}}
+
+      </strong>
+
+    </div>
+
+  </div>
+
+  <div class="section">
+
+    <h3>
+
+      Fraud Reason
+
+    </h3>
+
+    <p>
+
+      {{alert.fraudReason}}
+
+    </p>
+
+  </div>
+
+  <div class="section">
+
+    <h3>
+
+      AI Explanation
+
+    </h3>
+
+    <p>
+
+      {{alert.aiExplanation}}
+
+    </p>
+
+  </div>
+
+  <div class="section">
+
+    <h3>
+
+      Recommendation
+
+    </h3>
+
+    <p>
+
+      {{alert.aiRecommendation}}
+
+    </p>
+
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button mat-raised-button color="primary" mat-dialog-close>
+
+    Close
+
+  </button>
+
+</mat-dialog-actions>
