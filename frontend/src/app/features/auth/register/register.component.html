@@ -1,0 +1,144 @@
+<div class="login-container">
+
+  <mat-card class="login-card">
+
+    <h1>AI Credit Card Fraud Detection</h1>
+
+    <p class="subtitle">
+      Create Account 🚀
+    </p>
+
+    <p class="description">
+      Create your account to manage cards, payments and fraud alerts.
+    </p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Username</mat-label>
+
+        <input matInput autocomplete="username" formControlName="username">
+
+        @if(registerForm.controls.username.hasError('required')){
+
+        <mat-error>
+          Username is required
+        </mat-error>
+
+        }
+
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Email Address</mat-label>
+
+        <input matInput type="email" autocomplete="email" formControlName="email">
+
+        @if(registerForm.controls.email.hasError('required')){
+
+        <mat-error>
+          Email is required
+        </mat-error>
+
+        }
+
+        @if(registerForm.controls.email.hasError('email')){
+
+        <mat-error>
+          Enter a valid email
+        </mat-error>
+
+        }
+
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Password</mat-label>
+
+        <input matInput [type]="hidePassword ? 'password':'text'" autocomplete="new-password"
+          formControlName="password">
+
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword=!hidePassword">
+
+          <mat-icon>
+            {{hidePassword ? 'visibility_off':'visibility'}}
+          </mat-icon>
+
+        </button>
+
+        @if(registerForm.controls.password.hasError('required')){
+
+        <mat-error>
+          Password is required
+        </mat-error>
+
+        }
+
+        @if(registerForm.controls.password.hasError('minlength')){
+
+        <mat-error>
+          Minimum 6 characters
+        </mat-error>
+
+        }
+
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Confirm Password</mat-label>
+
+        <input matInput [type]="hideConfirmPassword ? 'password':'text'" formControlName="confirmPassword">
+
+        <button mat-icon-button matSuffix type="button" (click)="hideConfirmPassword=!hideConfirmPassword">
+
+          <mat-icon>
+            {{hideConfirmPassword ? 'visibility_off':'visibility'}}
+          </mat-icon>
+
+        </button>
+
+      </mat-form-field>
+
+      @if(passwordMismatch){
+
+      <p class="error-text">
+        Passwords do not match.
+      </p>
+
+      }
+
+      <button mat-raised-button color="primary" class="login-btn" type="submit" [disabled]="loading()">
+
+        @if(loading()){
+
+        <mat-spinner diameter="20"></mat-spinner>
+
+        } @else {
+
+        Create Account
+
+        }
+
+      </button>
+
+    </form>
+
+    <p class="register-text">
+
+      Already have an account?
+
+      <a routerLink="/">
+
+        Login
+
+      </a>
+
+    </p>
+
+  </mat-card>
+
+</div>

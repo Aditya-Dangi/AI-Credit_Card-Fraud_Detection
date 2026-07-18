@@ -1,0 +1,367 @@
+<h1 class="page-title">
+
+  Transactions
+
+</h1>
+
+<p class="page-subtitle">
+
+  View and manage all your credit card transactions.
+
+</p>
+
+<mat-card class="transaction-card">
+
+  @if(loading()) {
+
+  <div class="loading">
+
+    <mat-spinner diameter="60"></mat-spinner>
+
+  </div>
+
+  } @else {
+
+  <div class="toolbar">
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>
+
+        Search Merchant
+
+      </mat-label>
+
+      <input matInput [ngModel]="searchText()" (ngModelChange)="onSearch($event)" placeholder="Amazon, Steam...">
+
+      <mat-icon matSuffix>
+
+        search
+
+      </mat-icon>
+
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>
+
+        Status
+
+      </mat-label>
+
+      <mat-select [ngModel]="selectedStatus()" (ngModelChange)="onStatusChange($event)">
+
+        <mat-option value="">
+
+          All
+
+        </mat-option>
+
+        <mat-option value="SUCCESS">
+
+          Success
+
+        </mat-option>
+
+        <mat-option value="FAILED">
+
+          Failed
+
+        </mat-option>
+
+        <mat-option value="FRAUD_DETECTED">
+
+          Fraud
+
+        </mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>
+
+        Country
+
+      </mat-label>
+
+      <mat-select [ngModel]="selectedCountry()" (ngModelChange)="onCountryChange($event)">
+
+        <mat-option value="">
+
+          All
+
+        </mat-option>
+
+        <mat-option value="india">
+
+          🇮🇳 India
+
+        </mat-option>
+
+        <mat-option value="usa">
+
+          🇺🇸 USA
+
+        </mat-option>
+
+        <mat-option value="uk">
+
+          🇬🇧 United Kingdom
+
+        </mat-option>
+
+        <mat-option value="canada">
+
+          🇨🇦 Canada
+
+        </mat-option>
+
+        <mat-option value="australia">
+
+          🇦🇺 Australia
+
+        </mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+
+    <span class="spacer"></span>
+
+    <button mat-stroked-button (click)="clearFilters()">
+
+      <mat-icon>
+
+        refresh
+
+      </mat-icon>
+
+      Reset
+
+    </button>
+
+    <button mat-raised-button color="accent" (click)="openCreateTransaction()">
+
+      <mat-icon>
+
+        add
+
+      </mat-icon>
+
+      New Transaction
+
+    </button>
+
+    <button mat-raised-button color="primary" (click)="exportCsv()">
+
+      <mat-icon>
+
+        download
+
+      </mat-icon>
+
+      Export CSV
+
+    </button>
+
+  </div>
+
+  @if(filteredTransactions().length===0){
+
+  <div class="empty-state">
+
+    <mat-icon>
+
+      receipt_long
+
+    </mat-icon>
+
+    <h2>
+
+      No Transactions Found
+
+    </h2>
+
+    <p>
+
+      Try changing your filters.
+
+    </p>
+
+  </div>
+
+  } @else {
+
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th (click)="sort('merchantName')">
+
+          Merchant
+
+        </th>
+
+        <th (click)="sort('amount')">
+
+          Amount
+
+        </th>
+
+        <th>
+
+          Country
+
+        </th>
+
+        <th>
+
+          Status
+
+        </th>
+
+        <th (click)="sort('transactionTime')">
+
+          Date
+
+        </th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      @for(transaction of paginatedTransactions(); track transaction.id){
+
+      <tr class="transaction-row" (click)="openTransaction(transaction)">
+
+        <td>
+
+          <div class="merchant">
+
+            <div class="merchant-icon">
+
+              <mat-icon>
+
+                storefront
+
+              </mat-icon>
+
+            </div>
+
+            <div>
+
+              <div class="merchant-name">
+
+                {{transaction.merchantName}}
+
+              </div>
+
+              <small>
+
+                Card #{{transaction.cardId}}
+
+              </small>
+
+            </div>
+
+          </div>
+
+        </td>
+
+        <td>
+
+          <span class="amount">
+
+            ₹{{transaction.amount | number}}
+
+          </span>
+
+        </td>
+
+        <td>
+
+          {{getCountryFlag(transaction.country)}}
+
+          {{transaction.country}}
+
+        </td>
+
+        <td>
+
+          <span class="status" [ngClass]="getStatusClass(transaction.status)">
+
+            {{transaction.status}}
+
+          </span>
+
+        </td>
+
+        <td>
+
+          {{transaction.transactionTime | date:'dd MMM yyyy'}}
+
+          <br>
+
+          <small>
+
+            {{transaction.transactionTime | date:'hh:mm a'}}
+
+          </small>
+
+        </td>
+
+      </tr>
+
+      }
+
+    </tbody>
+
+  </table>
+
+  <div class="pagination">
+
+    <button mat-icon-button (click)="previousPage()" [disabled]="currentPage()===1">
+
+      <mat-icon>
+
+        chevron_left
+
+      </mat-icon>
+
+    </button>
+
+    @for(page of pageNumbers(); track page){
+
+    <button mat-button [class.active-page]="page===currentPage()" (click)="goToPage(page)">
+
+      {{page}}
+
+    </button>
+
+    }
+
+    <button mat-icon-button (click)="nextPage()" [disabled]="currentPage()===totalPages()">
+
+      <mat-icon>
+
+        chevron_right
+
+      </mat-icon>
+
+    </button>
+
+  </div>
+
+  }
+
+  }
+
+</mat-card>

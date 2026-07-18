@@ -1,0 +1,162 @@
+<h2 mat-dialog-title>
+
+  <mat-icon>payments</mat-icon>
+
+  Make Transaction
+
+</h2>
+
+<mat-dialog-content>
+
+  <mat-form-field appearance="outline" style="margin-top:15px;">
+
+    <mat-label>Select Card</mat-label>
+
+    <mat-select [(ngModel)]="cardId">
+
+      @for(card of cards; track card.id){
+
+      <mat-option [value]="card.id">
+
+        {{card.cardType}}
+        ••••
+        {{card.cardNumber.slice(-4)}}
+
+      </mat-option>
+
+      }
+
+    </mat-select>
+
+  </mat-form-field>
+
+  @if(cardId){
+
+  <div class="card-info">
+
+    @for(card of cards; track card.id){
+
+    @if(card.id===cardId){
+
+    <div>
+
+      <strong>Available Credit</strong>
+
+      <span>₹{{card.availableCredit | number}}</span>
+
+    </div>
+
+    <div>
+
+      <strong>Current Balance</strong>
+
+      <span>₹{{card.currentBalance | number}}</span>
+
+    </div>
+
+    <div>
+
+      <strong>Credit Limit</strong>
+
+      <span>₹{{card.creditLimit | number}}</span>
+
+    </div>
+
+    }
+
+    }
+
+  </div>
+
+  }
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Merchant</mat-label>
+
+    <mat-select [(ngModel)]="merchantName">
+
+      <mat-option value="Amazon">Amazon</mat-option>
+      <mat-option value="Flipkart">Flipkart</mat-option>
+      <mat-option value="Apple">Apple</mat-option>
+      <mat-option value="Google">Google</mat-option>
+      <mat-option value="Netflix">Netflix</mat-option>
+      <mat-option value="Steam">Steam</mat-option>
+      <mat-option value="Swiggy">Swiggy</mat-option>
+      <mat-option value="Zomato">Zomato</mat-option>
+      <mat-option value="Uber">Uber</mat-option>
+      <mat-option value="Spotify">Spotify</mat-option>
+
+    </mat-select>
+
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Amount</mat-label>
+
+    <input matInput type="number" min="1" placeholder="1000" [(ngModel)]="amount">
+
+    <span matTextPrefix>
+
+      ₹&nbsp;
+
+    </span>
+
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Country</mat-label>
+
+    <mat-select [(ngModel)]="country">
+
+      @for(c of countries; track c){
+
+      <mat-option [value]="c">
+
+        {{c}}
+
+      </mat-option>
+
+      }
+
+    </mat-select>
+
+  </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button mat-button mat-dialog-close [disabled]="loading()">
+
+    Cancel
+
+  </button>
+
+  <button
+  mat-raised-button
+  color="primary"
+  (click)="submit()"
+  [disabled]="loading() || !cardId || !merchantName || amount<=0">
+
+  @if(loading()){
+
+    <mat-spinner diameter="18"></mat-spinner>
+
+  } @else {
+
+    <mat-icon>payments</mat-icon>
+
+  }
+
+  <span>
+
+    {{ loading() ? 'Processing...' : 'Make Transaction' }}
+
+  </span>
+
+</button>
+
+</mat-dialog-actions>

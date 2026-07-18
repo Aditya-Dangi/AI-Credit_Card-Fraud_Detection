@@ -1,0 +1,73 @@
+<h2 mat-dialog-title>
+
+  Make Payment
+
+</h2>
+
+<mat-dialog-content>
+
+  <div class="summary">
+
+    <div>
+
+      Outstanding Balance
+
+      <h2>
+
+        ₹{{card.currentBalance | number}}
+
+      </h2>
+
+    </div>
+
+    <div>
+
+      Available Credit
+
+      <h2>
+
+        ₹{{card.availableCredit | number}}
+
+      </h2>
+
+    </div>
+
+  </div>
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>
+
+      Payment Amount
+
+    </mat-label>
+
+    <input matInput type="number" [(ngModel)]="amount">
+
+  </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button mat-button mat-dialog-close>
+
+    Cancel
+
+  </button>
+
+  <button mat-raised-button color="primary" (click)="pay()" [disabled]="loading">
+
+    @if(loading){
+
+    Processing...
+
+    } @else {
+
+    Pay Now
+
+    }
+
+  </button>
+
+</mat-dialog-actions>

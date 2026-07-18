@@ -1,0 +1,30 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+import { FraudAlert } from '../../shared/models/fraud-alert.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class FraudAlertService {
+  private http = inject(HttpClient);
+
+  private api = 'http://localhost:8080/api/fraud-alerts';
+
+  getAll() {
+    return this.http.get<FraudAlert[]>(this.api);
+  }
+
+  getPending() {
+    return this.http.get<FraudAlert[]>(`${this.api}/pending`);
+  }
+
+  approve(id: number) {
+    return this.http.put<FraudAlert>(`${this.api}/${id}/approve`, {});
+  }
+
+  reject(id: number) {
+    return this.http.put<FraudAlert>(`${this.api}/${id}/reject`, {});
+  }
+}

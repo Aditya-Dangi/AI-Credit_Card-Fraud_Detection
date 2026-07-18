@@ -1,0 +1,115 @@
+<h2 mat-dialog-title>
+
+  Card Details
+
+</h2>
+
+<mat-dialog-content>
+
+  <div class="header">
+
+    <mat-icon>
+
+      credit_card
+
+    </mat-icon>
+
+    <div>
+
+      <h3>{{card.cardType}}</h3>
+
+      <span>
+
+        {{card.status}}
+
+      </span>
+
+    </div>
+
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <div class="row">
+
+    <span>Card Number</span>
+
+    <strong>
+
+      **** **** **** {{card.cardNumber.slice(-4)}}
+
+    </strong>
+
+  </div>
+
+  <div class="row">
+
+    <span>Card Holder</span>
+
+    <strong>
+
+      {{card.holderName}}
+
+    </strong>
+
+  </div>
+
+  <div class="row">
+
+    <span>Expiry</span>
+
+    <strong>
+
+      {{card.expiryDate}}
+
+    </strong>
+
+  </div>
+
+  <div class="row">
+
+    <span>Credit Limit</span>
+
+    <strong>
+
+      ₹{{card.creditLimit | number}}
+
+    </strong>
+
+  </div>
+
+  <div class="row">
+
+    <span>Available Credit</span>
+
+    <strong class="green">
+
+      ₹{{card.availableCredit | number}}
+
+    </strong>
+
+  </div>
+
+  <div class="row">
+
+    <span>Outstanding Balance</span>
+
+    <strong class="red">
+
+      ₹{{card.currentBalance | number}}
+
+    </strong>
+
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button mat-raised-button color="primary" mat-dialog-close>
+
+    Close
+
+  </button>
+
+</mat-dialog-actions>

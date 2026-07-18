@@ -1,0 +1,107 @@
+.page-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.page-header h1{
+  margin:0;
+  font-size:34px;
+  font-weight:700;
+}
+
+.page-header p{
+  margin-top:6px;
+  color:#64748b;
+}
+
+.empty-state{
+  height:65vh;
+
+  display:flex;
+  flex-direction:column;
+
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+}
+
+.empty-icon{
+  width:90px;
+  height:90px;
+  font-size:90px;
+  color:#2563eb;
+}
+
+.empty-state h2{
+  margin-top:18px;
+  margin-bottom:10px;
+  font-size:30px;
+  font-weight:700;
+}
+
+.empty-state p{
+  width:650px;
+  max-width:90%;
+  color:#64748b;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.features{
+  margin-top:35px;
+
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+
+  gap:16px;
+
+  width:600px;
+
+  max-width:95%;
+}
+
+.feature{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  padding:16px;
+
+  background:white;
+
+  border-radius:14px;
+
+  box-shadow:0 8px 20px rgba(15,23,42,.06);
+
+  font-weight:600;
+
+  color:#334155;
+}
+
+.feature mat-icon{
+  color:#2563eb;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+  gap:24px;
+}
+.create-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0; /* keeps it from squishing next to the title on narrow screens */
+}
+
+.create-btn mat-icon {
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

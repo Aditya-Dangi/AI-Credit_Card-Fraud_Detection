@@ -1,0 +1,363 @@
+<h1 class="page-title">
+
+  Admin Dashboard
+
+</h1>
+
+<p class="page-subtitle">
+
+  Monitor users, cards, fraud alerts and platform activity.
+
+</p>
+
+@if(loading()){
+
+<div class="loading">
+
+  <mat-spinner diameter="60"></mat-spinner>
+
+</div>
+
+} @else {
+
+<div class="stats">
+
+  <mat-card class="stat-card">
+
+    <mat-icon>
+
+      group
+
+    </mat-icon>
+
+    <div>
+
+      <span>Total Users</span>
+
+      <h2>{{dashboard()?.totalUsers}}</h2>
+
+    </div>
+
+  </mat-card>
+
+  <mat-card class="stat-card">
+
+    <mat-icon>
+
+      credit_card
+
+    </mat-icon>
+
+    <div>
+
+      <span>Total Cards</span>
+
+      <h2>{{dashboard()?.totalCards}}</h2>
+
+    </div>
+
+  </mat-card>
+
+  <mat-card class="stat-card">
+
+    <mat-icon>
+
+      receipt_long
+
+    </mat-icon>
+
+    <div>
+
+      <span>Transactions</span>
+
+      <h2>{{dashboard()?.totalTransactions}}</h2>
+
+    </div>
+
+  </mat-card>
+
+  <mat-card class="stat-card">
+
+    <mat-icon>
+
+      warning
+
+    </mat-icon>
+
+    <div>
+
+      <span>Fraud Alerts</span>
+
+      <h2>{{dashboard()?.totalFraudAlerts}}</h2>
+
+    </div>
+
+  </mat-card>
+
+  <mat-card class="stat-card">
+
+    <mat-icon>
+
+      pending_actions
+
+    </mat-icon>
+
+    <div>
+
+      <span>Pending Review</span>
+
+      <h2>{{dashboard()?.pendingFraudAlerts}}</h2>
+
+    </div>
+
+  </mat-card>
+
+  <mat-card class="stat-card">
+
+    <mat-icon>
+
+      block
+
+    </mat-icon>
+
+    <div>
+
+      <span>Blocked Cards</span>
+
+      <h2>{{dashboard()?.blockedCards}}</h2>
+
+    </div>
+
+  </mat-card>
+
+</div>
+
+<div class="dashboard-grid">
+
+  <mat-card class="panel">
+
+    <h2>
+
+      Pending Fraud Alerts
+
+    </h2>
+
+    @if(pendingAlerts().length===0){
+
+    <div class="empty">
+
+      No pending alerts.
+
+    </div>
+
+    } @else {
+
+    @for(alert of pendingAlerts(); track alert.id){
+
+    <div class="alert-row">
+
+      <div>
+
+        <strong>
+
+          Alert #{{alert.id}}
+
+        </strong>
+
+        <p>
+
+          {{alert.fraudReason}}
+
+        </p>
+
+      </div>
+
+      <span class="risk" [ngClass]="riskClass(alert.riskScore)">
+
+        {{alert.riskScore}}%
+
+      </span>
+
+    </div>
+
+    }
+
+    }
+
+  </mat-card>
+
+  <mat-card class="panel">
+
+    <h2>
+
+      Highest Risk Alerts
+
+    </h2>
+
+    @if(highRiskAlerts().length===0){
+
+    <div class="empty">
+
+      No high risk alerts.
+
+    </div>
+
+    } @else {
+
+    @for(alert of highRiskAlerts(); track alert.id){
+
+    <div class="alert-row">
+
+      <div>
+
+        <strong>
+
+          Transaction {{alert.transactionId}}
+
+        </strong>
+
+        <p>
+
+          {{alert.aiRiskLevel}}
+
+        </p>
+
+      </div>
+
+      <span class="risk" [ngClass]="riskClass(alert.riskScore)">
+
+        {{alert.riskScore}}%
+
+      </span>
+
+    </div>
+
+    }
+
+    }
+
+  </mat-card>
+
+</div>
+
+<div class="summary">
+
+  <mat-card>
+
+    <h2>
+
+      Fraud Summary
+
+    </h2>
+
+    <div class="summary-row">
+
+      <span>
+
+        Approved
+
+      </span>
+
+      <strong>
+
+        {{approvedAlerts().length}}
+
+      </strong>
+
+    </div>
+
+    <div class="summary-row">
+
+      <span>
+
+        Rejected
+
+      </span>
+
+      <strong>
+
+        {{rejectedAlerts().length}}
+
+      </strong>
+
+    </div>
+
+    <div class="summary-row">
+
+      <span>
+
+        Pending
+
+      </span>
+
+      <strong>
+
+        {{pendingAlerts().length}}
+
+      </strong>
+
+    </div>
+
+  </mat-card>
+
+  <mat-card>
+
+    <h2>
+
+      System Status
+
+    </h2>
+
+    <div class="summary-row">
+
+      <span>
+
+        Backend
+
+      </span>
+
+      <strong class="online">
+
+        Online
+
+      </strong>
+
+    </div>
+
+    <div class="summary-row">
+
+      <span>
+
+        AI Detection
+
+      </span>
+
+      <strong class="online">
+
+        Active
+
+      </strong>
+
+    </div>
+
+    <div class="summary-row">
+
+      <span>
+
+        Database
+
+      </span>
+
+      <strong class="online">
+
+        Connected
+
+      </strong>
+
+    </div>
+
+  </mat-card>
+
+</div>
+
+}

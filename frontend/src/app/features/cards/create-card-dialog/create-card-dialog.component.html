@@ -1,0 +1,57 @@
+<h2 mat-dialog-title>Create Credit Card</h2>
+
+<mat-dialog-content>
+
+  <mat-form-field style="margin-top: 15px;" appearance="outline">
+
+    <mat-label>Credit Limit</mat-label>
+
+    <input matInput type="number" [(ngModel)]="creditLimit">
+
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Card Type</mat-label>
+
+    <mat-select [(ngModel)]="cardType">
+
+      <mat-option value="VISA">
+
+        VISA
+
+      </mat-option>
+
+      <mat-option value="MASTERCARD">
+
+        MASTERCARD
+
+      </mat-option>
+
+      <mat-option value="RUPAY">
+
+        RUPAY
+
+      </mat-option>
+
+    </mat-select>
+
+  </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button mat-button mat-dialog-close>
+
+    Cancel
+
+  </button>
+
+  <button mat-raised-button color="primary" (click)="createCard()">
+
+    Create
+
+  </button>
+
+</mat-dialog-actions>
