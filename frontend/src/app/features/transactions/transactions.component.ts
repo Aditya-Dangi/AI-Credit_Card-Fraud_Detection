@@ -17,6 +17,7 @@ import { Transaction } from '../../shared/models/transaction.model';
 import { TransactionDialogComponent } from './transaction-dialog/transaction-dialog.component';
 import { CreateTransactionDialogComponent } from './create-transaction-dialog/create-transaction-dialog.component';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { finalize } from 'rxjs';
 @Component({
   selector: 'app-transactions',
   standalone: true,
@@ -42,6 +43,8 @@ export class TransactionsComponent implements OnInit {
   private dialog = inject(MatDialog);
 
   loading = signal(true);
+
+  creatingTransaction = signal(false);
 
   transactions = signal<Transaction[]>([]);
 
@@ -118,17 +121,16 @@ export class TransactionsComponent implements OnInit {
   loadTransactions(): void {
     this.loading.set(true);
 
-    this.transactionService.getMyTransactions().subscribe({
+    this.transactionService
+      .getMyTransactions()
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
       next: (response) => {
         this.transactions.set(response);
-
-        this.loading.set(false);
       },
 
       error: (err) => {
         console.error(err);
-
-        this.loading.set(false);
       },
     });
   }
@@ -307,7 +309,12 @@ export class TransactionsComponent implements OnInit {
         return;
       }
 
-      this.transactionService.createTransaction(result).subscribe({
+      this.creatingTransaction.set(true);
+
+      this.transactionService
+        .createTransaction(result)
+        .pipe(finalize(() => this.creatingTransaction.set(false)))
+        .subscribe({
         next: () => {
           this.loadTransactions();
 

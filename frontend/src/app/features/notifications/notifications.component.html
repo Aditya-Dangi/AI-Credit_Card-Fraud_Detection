@@ -1,187 +1,131 @@
 <h1 class="page-title">
-
   Notifications
-
 </h1>
 
 <p class="page-subtitle">
-
   Stay updated with payments, cards and fraud alerts.
-
 </p>
 
 @if(loading()){
-
 <div class="loading">
-
   <mat-spinner diameter="60"></mat-spinner>
-
 </div>
-
 } @else {
-
 <mat-card class="notification-card">
-
   <div class="header">
-
-      <div>
-
-          <h2>
-
-              Notification Center
-
-          </h2>
-
-          <p>
-
-              {{unreadCount()}} unread notification(s)
-
-          </p>
-
-      </div>
-
-      <button
-          mat-raised-button
-          color="primary"
-          (click)="markAllRead()"
-          [disabled]="unreadCount()===0">
-
-          <mat-icon>
-
-              done_all
-
-          </mat-icon>
-
-          Mark All Read
-
-      </button>
-
+    <div>
+      <h2>
+        Notification Center
+      </h2>
+      <p>
+        {{unreadCount()}} unread notification(s)
+      </p>
+    </div>
+    <button mat-raised-button color="primary" (click)="markAllRead()"
+      [disabled]="unreadCount()===0 || bulkActionLoading()">
+      @if(bulkActionLoading()){
+      <mat-spinner diameter="18"></mat-spinner>
+      Marking...
+      } @else {
+      <ng-container>
+        <mat-icon>
+          done_all
+        </mat-icon>
+        Mark All Read
+      </ng-container>
+      }
+    </button>
   </div>
 
   @if(notifications().length===0){
-
   <div class="empty">
-
-      <mat-icon>
-
-          notifications_off
-
-      </mat-icon>
-
-      <h2>
-
-          No Notifications
-
-      </h2>
-
-      <p>
-
-          Everything looks good.
-
-      </p>
-
+    <mat-icon>
+      notifications_off
+    </mat-icon>
+    <h2>
+      No Notifications
+    </h2>
+    <p>
+      Everything looks good.
+    </p>
   </div>
-
   } @else {
-
   <div class="notification-list">
-
-      @for(notification of notifications(); track notification.id){
-
-      <div
-          class="notification-item"
-          [class.unread]="!notification.isRead">
-
-          <div
-              class="icon"
-              [style.background]="color(notification.type)+'20'"
-              [style.color]="color(notification.type)">
-
-              <mat-icon>
-
-                  {{icon(notification.type)}}
-
-              </mat-icon>
-
-          </div>
-
-          <div class="content">
-
-              <div class="top">
-
-                  <h3>
-
-                      {{notification.title}}
-
-                  </h3>
-
-                  @if(!notification.isRead){
-
-                  <span class="badge">
-
-                      NEW
-
-                  </span>
-
-                  }
-
-              </div>
-
-              <p>
-
-                  {{notification.message}}
-
-              </p>
-
-              <small>
-
-                  {{notification.createdAt | date:'dd MMM yyyy • hh:mm a'}}
-
-              </small>
-
-          </div>
-
-          <div class="actions">
-
-              @if(!notification.isRead){
-
-              <button
-                  mat-icon-button
-                  (click)="markAsRead(notification); $event.stopPropagation()">
-
-                  <mat-icon>
-
-                      done
-
-                  </mat-icon>
-
-              </button>
-
-              }
-
-              <button
-                  mat-icon-button
-                  color="warn"
-                  (click)="deleteNotification(notification.id); $event.stopPropagation()">
-
-                  <mat-icon>
-
-                      delete
-
-                  </mat-icon>
-
-              </button>
-
-          </div>
-
+    @for(notification of notifications(); track notification.id){
+    <div class="notification-item" [class.unread]="!notification.isRead">
+      <div class="icon" [style.background]="color(notification.type)+'20'" [style.color]="color(notification.type)">
+        <mat-icon>
+          {{icon(notification.type)}}
+        </mat-icon>
       </div>
 
-      }
+      <div class="content">
+        <div class="top">
+          <h3>
+            {{notification.title}}
+          </h3>
+          @if(!notification.isRead){
+          <span class="badge">
+            NEW
+          </span>
+          }
+        </div>
 
+        <p>
+          {{notification.message}}
+        </p>
+
+        @if(notification.type==='PAYMENT_REMINDER'){
+        <div class="reminder-meta">
+          <span>
+            Recommendation: {{notification.recommendation}}
+          </span>
+          <span>
+            {{notification.daysRemaining !== undefined && notification.daysRemaining <= 0 ? 'Due today' :
+              notification.daysRemaining + ' days remaining' }}
+          </span>
+          <span>
+            Due {{notification.dueDate | date:'dd MMM yyyy'}}
+          </span>
+          <span>
+            Outstanding ₹{{notification.outstandingBalance | number}}
+          </span>
+        </div>
+        }
+
+        <small>
+          {{notification.createdAt | date:'dd MMM yyyy • hh:mm a'}}
+        </small>
+      </div>
+
+      <div class="actions">
+        @if(!notification.isRead){
+        <button mat-icon-button [disabled]="actionLoadingId() === notification.id"
+          (click)="markAsRead(notification); $event.stopPropagation()">
+          @if(actionLoadingId() === notification.id){
+          <mat-spinner diameter="18"></mat-spinner>
+          } @else {
+          <mat-icon>
+            done
+          </mat-icon>
+          }
+        </button>
+        }
+
+        <button mat-icon-button color="warn" [disabled]="actionLoadingId() === notification.id"
+          (click)="deleteNotification(notification.id); $event.stopPropagation()">
+          @if(actionLoadingId() === notification.id){
+          <mat-spinner diameter="18"></mat-spinner>
+          } @else {
+          <mat-icon>
+            delete
+          </mat-icon>
+          }
+        </button>
+      </div>
+    </div>
+    }
   </div>
-
   }
-
 </mat-card>
-
 }

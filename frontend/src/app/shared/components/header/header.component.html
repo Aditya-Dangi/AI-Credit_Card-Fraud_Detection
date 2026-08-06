@@ -6,6 +6,18 @@
 
   <div class="right">
 
+    <button
+      mat-icon-button
+      class="theme-btn"
+      type="button"
+      [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+      [title]="theme.isDark() ? 'Light mode' : 'Dark mode'"
+      (click)="theme.toggle()">
+
+      <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+
+    </button>
+
     <button mat-icon-button class="notification-btn" [matMenuTriggerFor]="notificationMenu">
 
       <mat-icon [matBadge]="notificationState.unreadCount()" [matBadgeHidden]="notificationState.unreadCount()===0"
@@ -25,7 +37,15 @@
 
       <mat-divider></mat-divider>
 
-      @if(latestNotifications().length===0){
+      @if(notificationState.loading()){
+
+      <div class="menu-loading">
+
+        <mat-spinner diameter="28"></mat-spinner>
+
+      </div>
+
+      } @else if(latestNotifications().length===0){
 
       <div class="empty">
 

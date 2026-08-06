@@ -7,6 +7,16 @@
 </p>
 <div class="stats">
 
+  @if(statsLoading()){
+
+  <div class="section-loading">
+
+    <mat-spinner diameter="40"></mat-spinner>
+
+  </div>
+
+  } @else {
+
   <app-stat-card icon="credit_card" title="Total Cards" [value]="dashboard()?.totalCards?.toString() ?? '0'">
   </app-stat-card>
 
@@ -20,17 +30,116 @@
   <app-stat-card icon="warning" title="Pending Alerts" [value]="dashboard()?.pendingAlerts?.toString() ?? '0'">
   </app-stat-card>
 
+  }
+
 </div>
 <div class="chart-container">
   <mat-card>
     <h2>
       Monthly Spending
     </h2>
+    @if(chartLoading()){
+
+    <div class="section-loading">
+
+      <mat-spinner diameter="40"></mat-spinner>
+
+    </div>
+
+    } @else {
+
     <app-chart [data]="monthlyData()" [categories]="months()">
     </app-chart>
+
+    }
   </mat-card>
 
 </div>
+
+<mat-card class="upcoming-card">
+
+  <div class="header">
+
+    <h2>Upcoming Payments</h2>
+
+  </div>
+
+  @if(upcomingLoading()){
+
+  <div class="section-loading">
+
+    <mat-spinner diameter="40"></mat-spinner>
+
+  </div>
+
+  } @else if(upcomingPayments().length===0){
+
+  <div class="empty-inline">
+
+    <mat-icon>event_available</mat-icon>
+
+    <span>No upcoming statement payments.</span>
+
+  </div>
+
+  } @else {
+
+  <div class="upcoming-list">
+
+    @for(payment of upcomingPayments(); track payment.statementId){
+
+    <div class="upcoming-item" [class]="dueClass(payment)">
+
+      <div>
+
+        <strong>**** {{payment.cardNumber.slice(-4)}}</strong>
+
+        <small>Statement {{payment.statementDate | date:'dd MMM yyyy'}}</small>
+
+      </div>
+
+      <div>
+
+        <span>Due</span>
+
+        <strong>{{payment.paymentDueDate | date:'dd MMM yyyy'}}</strong>
+
+      </div>
+
+      <div>
+
+        <span>Outstanding</span>
+
+        <strong>₹{{payment.outstandingBalance | number}}</strong>
+
+      </div>
+
+      <div>
+
+        <span>Minimum</span>
+
+        <strong>₹{{payment.minimumDue | number}}</strong>
+
+      </div>
+
+      <div>
+
+        <span>{{payment.daysRemaining <= 0 ? 'Due today' : payment.daysRemaining + ' days left'}}</span>
+
+        <strong>{{payment.recommendation}}</strong>
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+
+  }
+
+</mat-card>
+
 <mat-card class="recent-card">
 
   <div class="header">
@@ -42,6 +151,16 @@
     </button>
 
   </div>
+
+  @if(transactionsLoading()){
+
+  <div class="section-loading">
+
+    <mat-spinner diameter="40"></mat-spinner>
+
+  </div>
+
+  } @else {
 
   <table>
 
@@ -95,5 +214,7 @@
     </tbody>
 
   </table>
+
+  }
 
 </mat-card>

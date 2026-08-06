@@ -7,10 +7,18 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { finalize } from 'rxjs';
 
 import { Card } from '../../../shared/models/card.model';
+import { NextDue } from '../../../shared/models/card-statement.model';
 import { PaymentService } from '../../../core/services/payment.service';
+
+interface PaymentDialogData {
+  card: Card;
+  nextDue: NextDue | null;
+}
 
 @Component({
   selector: 'app-payment-dialog',
@@ -22,13 +30,18 @@ import { PaymentService } from '../../../core/services/payment.service';
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
+    MatProgressSpinnerModule,
     MatSnackBarModule,
   ],
   templateUrl: './payment-dialog.component.html',
   styleUrl: './payment-dialog.component.css',
 })
 export class PaymentDialogComponent {
-  card = inject<Card>(MAT_DIALOG_DATA);
+  data = inject<PaymentDialogData>(MAT_DIALOG_DATA);
+
+  card = this.data.card;
+
+  nextDue = this.data.nextDue;
 
   private paymentService = inject(PaymentService);
 
@@ -36,7 +49,7 @@ export class PaymentDialogComponent {
 
   private snackBar = inject(MatSnackBar);
 
-  amount = 0;
+  amount = this.nextDue?.recommendedPayment ?? this.card.minimumAmountDue ?? 0;
 
   loading = false;
 
@@ -56,23 +69,20 @@ export class PaymentDialogComponent {
     this.loading = true;
 
     this.paymentService
-      .makePayment({
+      .payCustom({
         cardId: this.card.id,
 
         amount: this.amount,
       })
+      .pipe(finalize(() => (this.loading = false)))
       .subscribe({
         next: () => {
-          this.loading = false;
-
           this.snackBar.open('Payment Successful', 'Close', { duration: 3000 });
 
           this.dialogRef.close(true);
         },
 
         error: (err) => {
-          this.loading = false;
-
           console.error(err);
 
           this.snackBar.open('Payment Failed', 'Close', { duration: 3000 });

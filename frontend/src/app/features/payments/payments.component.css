@@ -114,6 +114,13 @@
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 }
 
+.statement-card {
+  margin-top: 24px;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
 .history-header {
   display: flex;
   justify-content: space-between;
@@ -155,6 +162,56 @@ tbody tr:hover {
   font-weight: 700;
 }
 
+.statement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.statement-grid div {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.statement-grid span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.statement-grid strong {
+  font-size: 20px;
+}
+
+.statement-loading {
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+}
+
+.recommendation {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.payment-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.payment-actions mat-spinner {
+  margin-right: 8px;
+}
+
 .empty {
   height: 320px;
   display: flex;
@@ -188,6 +245,10 @@ tbody tr:hover {
     flex-direction: column;
     gap: 16px;
     align-items: stretch;
+  }
+
+  .statement-grid {
+    grid-template-columns: 1fr;
   }
 }
 

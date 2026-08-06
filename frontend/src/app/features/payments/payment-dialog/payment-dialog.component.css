@@ -24,8 +24,23 @@
   color: #2563eb;
 }
 
+.secondary h2 {
+  color: #0f172a;
+  font-size: 18px;
+}
+
 mat-form-field {
   width: 100%;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+mat-dialog-actions mat-spinner {
+  margin-right: 8px;
 }
 
 @media (max-width: 700px) {

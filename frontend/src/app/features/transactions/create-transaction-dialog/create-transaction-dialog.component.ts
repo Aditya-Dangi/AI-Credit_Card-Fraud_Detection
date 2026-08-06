@@ -9,6 +9,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { finalize } from 'rxjs';
 
 import { CardService } from '../../../core/services/card.service';
 import { Card } from '../../../shared/models/card.model';
@@ -36,6 +37,8 @@ export class CreateTransactionDialogComponent implements OnInit {
 
   loading = signal(false);
 
+  cardsLoading = signal(true);
+
   cards: Card[] = [];
 
   cardId!: number;
@@ -57,7 +60,12 @@ export class CreateTransactionDialogComponent implements OnInit {
   ];
 
   ngOnInit(): void {
-    this.cardService.getMyCards().subscribe({
+    this.cardsLoading.set(true);
+
+    this.cardService
+      .getMyCards()
+      .pipe(finalize(() => this.cardsLoading.set(false)))
+      .subscribe({
       next: (cards) => {
         this.cards = cards;
 

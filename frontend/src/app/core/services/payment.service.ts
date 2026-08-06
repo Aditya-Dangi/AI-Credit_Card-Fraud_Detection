@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { Payment } from '../../shared/models/payment.model';
 import { PaymentRequest } from '../../shared/models/payment-request.model';
+import { API } from '../config/api.config';
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +12,7 @@ import { PaymentRequest } from '../../shared/models/payment-request.model';
 export class PaymentService {
   private http = inject(HttpClient);
 
-  private api = 'http://localhost:8080/api/payments';
+  private api = API.PAYMENTS;
 
   getMyPayments(): Observable<Payment[]> {
     return this.http.get<Payment[]>(this.api);
@@ -23,5 +24,17 @@ export class PaymentService {
 
   makePayment(request: PaymentRequest): Observable<Payment> {
     return this.http.post<Payment>(this.api, request);
+  }
+
+  payMinimum(cardId: number): Observable<Payment> {
+    return this.http.post<Payment>(`${this.api}/pay-minimum`, { cardId });
+  }
+
+  payFull(cardId: number): Observable<Payment> {
+    return this.http.post<Payment>(`${this.api}/pay-full`, { cardId });
+  }
+
+  payCustom(request: PaymentRequest): Observable<Payment> {
+    return this.http.post<Payment>(`${this.api}/custom`, request);
   }
 }

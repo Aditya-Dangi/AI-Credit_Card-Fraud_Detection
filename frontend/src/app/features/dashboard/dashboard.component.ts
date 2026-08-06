@@ -3,6 +3,9 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { finalize, of, switchMap } from 'rxjs';
 
 import { DashboardService } from '../../core/services/dashboard.service';
 import { TransactionService } from '../../core/services/transaction.service';
@@ -15,11 +18,20 @@ import { StatCardComponent } from '../../shared/components/stat-card/stat-card.c
 import { ChartComponent } from '../../shared/components/chart/chart.component';
 import { CardService } from '../../core/services/card.service';
 import { MonthlySpending } from '../../shared/models/monthly-spending.model';
+import { UpcomingPayment } from '../../shared/models/card-statement.model';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MatButtonModule, StatCardComponent, ChartComponent],
+  imports: [
+    CommonModule,
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
+    StatCardComponent,
+    ChartComponent,
+  ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
 })
@@ -33,47 +45,99 @@ export class DashboardComponent implements OnInit {
   transactions = signal<Transaction[]>([]);
   monthlyData = signal<number[]>([]);
   months = signal<string[]>([]);
+  upcomingPayments = signal<UpcomingPayment[]>([]);
+  statsLoading = signal(true);
+  transactionsLoading = signal(true);
+  chartLoading = signal(true);
+  upcomingLoading = signal(true);
+
   ngOnInit(): void {
     this.loadDashboard();
     this.loadRecentTransactions();
     this.loadChart();
+    this.loadUpcomingPayments();
   }
 
   loadDashboard(): void {
-    this.dashboardService.getDashboard().subscribe({
-      next: (data) => this.dashboard.set(data),
+    this.statsLoading.set(true);
 
-      error: console.error,
-    });
+    this.dashboardService
+      .getDashboard()
+      .pipe(finalize(() => this.statsLoading.set(false)))
+      .subscribe({
+        next: (data) => this.dashboard.set(data),
+
+        error: console.error,
+      });
   }
 
   loadRecentTransactions(): void {
-    this.transactionService.getMyTransactions().subscribe({
-      next: (data) => this.transactions.set(data.slice(0, 5)),
+    this.transactionsLoading.set(true);
 
-      error: console.error,
-    });
+    this.transactionService
+      .getMyTransactions()
+      .pipe(finalize(() => this.transactionsLoading.set(false)))
+      .subscribe({
+        next: (data) => this.transactions.set(data.slice(0, 5)),
+
+        error: console.error,
+      });
   }
 
   loadChart(): void {
-    this.cardService.getMyCards().subscribe({
-      next: (cards) => {
-        if (!cards.length) {
-          return;
-        }
+    this.chartLoading.set(true);
 
-        const cardId = cards[0].id;
+    const year = new Date().getFullYear();
 
-        const year = new Date().getFullYear();
+    this.cardService
+      .getMyCards()
+      .pipe(
+        switchMap((cards) => {
+          if (!cards.length) {
+            return of([] as MonthlySpending[]);
+          }
 
-        this.transactionService.getYearlySpending(cardId, year).subscribe({
-          next: (response: MonthlySpending[]) => {
-            this.months.set(response.map((m) => m.monthName.substring(0, 3)));
+          return this.transactionService.getYearlySpending(cards[0].id, year);
+        }),
+        finalize(() => this.chartLoading.set(false)),
+      )
+      .subscribe({
+        next: (response: MonthlySpending[]) => {
+          this.months.set(response.map((m) => m.monthName.substring(0, 3)));
 
-            this.monthlyData.set(response.map((m) => m.amount));
-          },
-        });
-      },
-    });
+          this.monthlyData.set(response.map((m) => m.amount));
+        },
+
+        error: console.error,
+      });
+  }
+
+  loadUpcomingPayments(): void {
+    this.upcomingLoading.set(true);
+
+    this.cardService
+      .getUpcomingPayments()
+      .pipe(finalize(() => this.upcomingLoading.set(false)))
+      .subscribe({
+        next: (payments) => this.upcomingPayments.set(payments.slice(0, 5)),
+
+        error: console.error,
+      });
+  }
+
+  dueClass(payment: UpcomingPayment): string {
+    if (payment.daysRemaining <= 0) {
+      return 'due-red';
+    }
+
+    if (payment.daysRemaining <= 3) {
+      return 'due-orange';
+    }
+
+    if (payment.daysRemaining <= 7) {
+      return 'due-yellow';
+    }
+
+    return 'due-green';
   }
 }

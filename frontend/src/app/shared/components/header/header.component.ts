@@ -7,11 +7,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { SessionService } from '../../../core/session/session.service';
 import { NotificationState } from '../../../core/state/notification-state.service';
 import { Notification } from '../../models/notification.model';
+import { ThemeService } from '../../../core/services/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -23,6 +25,7 @@ import { Notification } from '../../models/notification.model';
     MatBadgeModule,
     MatDividerModule,
     MatButtonModule,
+    MatProgressSpinnerModule,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
@@ -30,6 +33,7 @@ import { Notification } from '../../models/notification.model';
 export class HeaderComponent implements OnInit {
   session = inject(SessionService);
   notificationState = inject(NotificationState);
+  theme = inject(ThemeService);
 
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);

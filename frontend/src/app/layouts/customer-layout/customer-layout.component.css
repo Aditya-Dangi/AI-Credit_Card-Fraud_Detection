@@ -2,7 +2,7 @@
 
   min-height:100vh;
 
-  background:#F4F7FC;
+  background:var(--app-bg);
 
 }
 

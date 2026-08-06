@@ -4,7 +4,9 @@ import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { finalize } from 'rxjs';
 
 import { Card } from '../../../shared/models/card.model';
 import { CardService } from '../../../core/services/card.service';
@@ -16,7 +18,14 @@ import { CardDetailsDialogComponent } from '../card-details-dialog/card-details-
 @Component({
   selector: 'app-my-cards',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatIconModule, CreditCardComponent, MatDialogModule],
+  imports: [
+    CommonModule,
+    MatButtonModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
+    CreditCardComponent,
+    MatDialogModule,
+  ],
   templateUrl: './my-cards.component.html',
   styleUrl: './my-cards.component.css',
 })
@@ -29,6 +38,10 @@ export class MyCardsComponent implements OnInit {
 
   cards = signal<Card[]>([]);
 
+  loading = signal(true);
+
+  creatingCard = signal(false);
+
   loadingCardId = signal<number | null>(null);
 
   ngOnInit(): void {
@@ -36,7 +49,12 @@ export class MyCardsComponent implements OnInit {
   }
 
   loadCards(): void {
-    this.cardService.getMyCards().subscribe({
+    this.loading.set(true);
+
+    this.cardService
+      .getMyCards()
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
       next: (cards) => this.cards.set(cards),
 
       error: () => {
@@ -57,7 +75,12 @@ export class MyCardsComponent implements OnInit {
         return;
       }
 
-      this.cardService.createCard(result).subscribe({
+      this.creatingCard.set(true);
+
+      this.cardService
+        .createCard(result)
+        .pipe(finalize(() => this.creatingCard.set(false)))
+        .subscribe({
         next: () => {
           this.loadCards();
 
@@ -78,11 +101,12 @@ export class MyCardsComponent implements OnInit {
   blockCard(id: number): void {
     this.loadingCardId.set(id);
 
-    this.cardService.blockCard(id).subscribe({
+    this.cardService
+      .blockCard(id)
+      .pipe(finalize(() => this.loadingCardId.set(null)))
+      .subscribe({
       next: () => {
         this.loadCards();
-
-        this.loadingCardId.set(null);
 
         this.snackBar.open('Card blocked successfully', 'Close', {
           duration: 3000,
@@ -90,8 +114,6 @@ export class MyCardsComponent implements OnInit {
       },
 
       error: (err) => {
-        this.loadingCardId.set(null);
-
         this.snackBar.open(err.error?.message ?? 'Unable to block card', 'Close', {
           duration: 4000,
         });
@@ -102,11 +124,12 @@ export class MyCardsComponent implements OnInit {
   activateCard(id: number): void {
     this.loadingCardId.set(id);
 
-    this.cardService.activateCard(id).subscribe({
+    this.cardService
+      .activateCard(id)
+      .pipe(finalize(() => this.loadingCardId.set(null)))
+      .subscribe({
       next: () => {
         this.loadCards();
-
-        this.loadingCardId.set(null);
 
         this.snackBar.open('Card activated successfully', 'Close', {
           duration: 3000,
@@ -114,8 +137,6 @@ export class MyCardsComponent implements OnInit {
       },
 
       error: (err) => {
-        this.loadingCardId.set(null);
-
         this.snackBar.open(err.error?.message ?? 'Unable to activate card', 'Close', {
           duration: 4000,
         });

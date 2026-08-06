@@ -10,11 +10,11 @@
 
     <div>
 
-      Outstanding Balance
+      Statement Balance
 
       <h2>
 
-        ₹{{card.currentBalance | number}}
+        ₹{{(nextDue?.outstandingBalance || card.currentBalance) | number}}
 
       </h2>
 
@@ -22,13 +22,33 @@
 
     <div>
 
-      Available Credit
+      Minimum Due
 
       <h2>
 
-        ₹{{card.availableCredit | number}}
+        ₹{{(nextDue?.minimumDue || card.minimumAmountDue || 0) | number}}
 
       </h2>
+
+    </div>
+
+  </div>
+
+  <div class="summary secondary">
+
+    <div>
+
+      Recommendation
+
+      <h2>{{nextDue?.recommendation || 'Custom Payment'}}</h2>
+
+    </div>
+
+    <div>
+
+      Due Date
+
+      <h2>{{nextDue?.paymentDueDate ? (nextDue?.paymentDueDate | date:'dd MMM yyyy') : 'Not generated'}}</h2>
 
     </div>
 
@@ -46,6 +66,22 @@
 
   </mat-form-field>
 
+  <div class="quick-actions">
+
+    <button mat-stroked-button type="button" (click)="amount = nextDue?.minimumDue || card.minimumAmountDue || 0">
+
+      Pay Minimum
+
+    </button>
+
+    <button mat-stroked-button type="button" (click)="amount = nextDue?.outstandingBalance || card.currentBalance">
+
+      Pay Full
+
+    </button>
+
+  </div>
+
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
@@ -59,6 +95,8 @@
   <button mat-raised-button color="primary" (click)="pay()" [disabled]="loading">
 
     @if(loading){
+
+    <mat-spinner diameter="18"></mat-spinner>
 
     Processing...
 

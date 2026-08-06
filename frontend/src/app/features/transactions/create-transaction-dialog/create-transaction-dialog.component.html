@@ -8,6 +8,16 @@
 
 <mat-dialog-content>
 
+  @if(cardsLoading()){
+
+  <div class="cards-loading">
+
+    <mat-spinner diameter="40"></mat-spinner>
+
+  </div>
+
+  } @else {
+
   <mat-form-field appearance="outline" style="margin-top:15px;">
 
     <mat-label>Select Card</mat-label>
@@ -125,6 +135,8 @@
 
   </mat-form-field>
 
+  }
+
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
@@ -139,7 +151,7 @@
   mat-raised-button
   color="primary"
   (click)="submit()"
-  [disabled]="loading() || !cardId || !merchantName || amount<=0">
+  [disabled]="loading() || cardsLoading() || !cardId || !merchantName || amount<=0">
 
   @if(loading()){
 
