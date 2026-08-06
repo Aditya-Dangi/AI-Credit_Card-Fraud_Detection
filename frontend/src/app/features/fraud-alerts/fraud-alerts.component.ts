@@ -12,6 +12,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDividerModule } from '@angular/material/divider';
 import { FraudAlertService } from '../../core/services/fraud-alert.service';
 import { FraudAlert } from '../../shared/models/fraud-alert.model';
+import { finalize } from 'rxjs';
 
 import { FraudDialogComponent } from './fraud-dialog/fraud-dialog.component';
 
@@ -41,6 +42,8 @@ export class FraudAlertsComponent implements OnInit {
 
   loading = signal(true);
 
+  actionLoading = signal<{ id: number; action: 'approve' | 'reject' } | null>(null);
+
   alerts = signal<FraudAlert[]>([]);
 
   pendingCount = computed(() => this.alerts().filter((a) => a.reviewStatus === 'PENDING').length);
@@ -56,23 +59,27 @@ export class FraudAlertsComponent implements OnInit {
   loadAlerts(): void {
     this.loading.set(true);
 
-    this.fraudService.getAll().subscribe({
+    this.fraudService
+      .getAll()
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
       next: (response) => {
         this.alerts.set(response);
-
-        this.loading.set(false);
       },
 
       error: (err) => {
         console.error(err);
-
-        this.loading.set(false);
       },
     });
   }
 
   approve(alert: FraudAlert): void {
-    this.fraudService.approve(alert.id).subscribe({
+    this.actionLoading.set({ id: alert.id, action: 'approve' });
+
+    this.fraudService
+      .approve(alert.id)
+      .pipe(finalize(() => this.actionLoading.set(null)))
+      .subscribe({
       next: (updated) => {
         this.updateAlert(updated);
 
@@ -82,7 +89,12 @@ export class FraudAlertsComponent implements OnInit {
   }
 
   reject(alert: FraudAlert): void {
-    this.fraudService.reject(alert.id).subscribe({
+    this.actionLoading.set({ id: alert.id, action: 'reject' });
+
+    this.fraudService
+      .reject(alert.id)
+      .pipe(finalize(() => this.actionLoading.set(null)))
+      .subscribe({
       next: (updated) => {
         this.updateAlert(updated);
 

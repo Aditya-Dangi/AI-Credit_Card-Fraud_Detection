@@ -63,6 +63,32 @@ public class CardServiceImpl implements CardService {
                 .creditLimit(request.getCreditLimit())
                 .currentBalance(BigDecimal.ZERO)
                 .availableCredit(request.getCreditLimit())
+                .billingCycleDay(normalizeDay(
+                        request.getBillingCycleDay(),
+                        5))
+                .paymentDueDay(normalizeDay(
+                        request.getPaymentDueDay(),
+                        25))
+                .lastStatementDate(null)
+                .nextStatementDate(nextMonthlyDate(
+                        LocalDate.now(),
+                        normalizeDay(
+                                request.getBillingCycleDay(),
+                                5)))
+                .lastPaymentDate(null)
+                .nextPaymentDueDate(nextMonthlyDate(
+                        LocalDate.now(),
+                        normalizeDay(
+                                request.getPaymentDueDay(),
+                                25)))
+                .currentOutstandingBalance(BigDecimal.ZERO)
+                .minimumAmountDue(BigDecimal.ZERO)
+                .interestRate(request.getInterestRate() == null
+                        ? new BigDecimal("3.50")
+                        : request.getInterestRate())
+                .lateFee(request.getLateFee() == null
+                        ? new BigDecimal("500.00")
+                        : request.getLateFee())
                 .build();
         Card savedCard = cardRepository.save(card);
         notificationService.createNotification(
@@ -154,6 +180,17 @@ public class CardServiceImpl implements CardService {
                 .creditLimit(card.getCreditLimit())
                 .currentBalance(card.getCurrentBalance())
                 .availableCredit(card.getAvailableCredit())
+                .billingCycleDay(card.getBillingCycleDay())
+                .paymentDueDay(card.getPaymentDueDay())
+                .lastStatementDate(card.getLastStatementDate())
+                .nextStatementDate(card.getNextStatementDate())
+                .lastPaymentDate(card.getLastPaymentDate())
+                .nextPaymentDueDate(card.getNextPaymentDueDate())
+                .currentOutstandingBalance(
+                        card.getCurrentOutstandingBalance())
+                .minimumAmountDue(card.getMinimumAmountDue())
+                .interestRate(card.getInterestRate())
+                .lateFee(card.getLateFee())
                 .build();
     }
 
@@ -207,6 +244,37 @@ public class CardServiceImpl implements CardService {
             throw new AccessDeniedException(
                     "This card does not belong to you");
         }
+    }
+
+    private int normalizeDay(
+            Integer day,
+            int fallback) {
+
+        if (day == null) {
+            return fallback;
+        }
+
+        return Math.min(28, Math.max(1, day));
+    }
+
+    private LocalDate nextMonthlyDate(
+            LocalDate base,
+            int requestedDay) {
+
+        int day =
+                Math.min(
+                        requestedDay,
+                        base.lengthOfMonth());
+
+        LocalDate candidate =
+                LocalDate.of(
+                        base.getYear(),
+                        base.getMonth(),
+                        day);
+
+        return candidate.isBefore(base)
+                ? candidate.plusMonths(1)
+                : candidate;
     }
 
 }

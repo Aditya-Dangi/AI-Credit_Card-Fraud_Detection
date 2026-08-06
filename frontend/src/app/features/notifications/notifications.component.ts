@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { MatCardModule } from '@angular/material/card';
@@ -28,7 +28,11 @@ export class NotificationsComponent implements OnInit {
   notificationState = inject(NotificationState);
   private snackBar = inject(MatSnackBar);
 
-  loading = signal(true);
+  loading = computed(() => this.notificationState.loading());
+
+  actionLoadingId = computed(() => this.notificationState.actionLoadingId());
+
+  bulkActionLoading = computed(() => this.notificationState.bulkActionLoading());
 
   notifications = computed(() => this.notificationState.notifications());
 
@@ -39,13 +43,7 @@ export class NotificationsComponent implements OnInit {
   }
 
   loadNotifications(): void {
-    this.loading.set(true);
-
     this.notificationState.load();
-
-    setTimeout(() => {
-      this.loading.set(false);
-    }, 300);
   }
 
   markAsRead(notification: Notification): void {
@@ -79,9 +77,7 @@ export class NotificationsComponent implements OnInit {
       return;
     }
 
-    unread.forEach((notification) => {
-      this.notificationState.markAsRead(notification.id);
-    });
+    this.notificationState.markAllAsRead();
 
     this.snackBar.open('All notifications marked as read', 'Close', {
       duration: 2500,
@@ -92,6 +88,9 @@ export class NotificationsComponent implements OnInit {
     switch (type) {
       case 'PAYMENT':
         return 'payments';
+
+      case 'PAYMENT_REMINDER':
+        return 'event';
 
       case 'CARD_CREATED':
         return 'credit_card';
@@ -123,6 +122,9 @@ export class NotificationsComponent implements OnInit {
     switch (type) {
       case 'PAYMENT':
         return '#16A34A';
+
+      case 'PAYMENT_REMINDER':
+        return '#EA580C';
 
       case 'CARD_CREATED':
         return '#2563EB';

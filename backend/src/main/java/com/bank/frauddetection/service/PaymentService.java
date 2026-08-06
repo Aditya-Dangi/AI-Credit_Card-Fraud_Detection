@@ -10,4 +10,10 @@ public interface PaymentService {
     List<PaymentResponse> getMyPayments();
 
     List<PaymentResponse> getCardPayments(Long cardId);
+
+    PaymentResponse payMinimum(Long cardId);
+
+    PaymentResponse payFull(Long cardId);
+
+    PaymentResponse payCustom(PaymentRequest request);
 }

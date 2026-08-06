@@ -34,6 +34,12 @@ mat-card{
   padding:24px;
 }
 
+.upcoming-card{
+  margin-top:24px;
+  border-radius:20px;
+  padding:24px;
+}
+
 .header{
   display:flex;
   justify-content:space-between;
@@ -77,4 +83,93 @@ td{
 .fraud{
   background:#FEF3C7;
   color:#B45309;
+}
+
+.upcoming-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.upcoming-item{
+  display:grid;
+  grid-template-columns:1.1fr 1fr 1fr 1fr 1.4fr;
+  gap:16px;
+  padding:16px;
+  border-left:5px solid #22c55e;
+  background:#f8fafc;
+  border-radius:14px;
+}
+
+.upcoming-item div{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.upcoming-item span,
+.upcoming-item small{
+  color:#64748b;
+  font-size:12px;
+}
+
+.due-red{
+  border-left-color:#dc2626;
+  background:#fef2f2;
+}
+
+.due-orange{
+  border-left-color:#f97316;
+  background:#fff7ed;
+}
+
+.due-yellow{
+  border-left-color:#eab308;
+  background:#fefce8;
+}
+
+.due-green{
+  border-left-color:#16a34a;
+  background:#f0fdf4;
+}
+
+.empty-inline{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#64748b;
+  padding:14px 0;
+}
+
+.loading,
+.section-loading{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 0;
+}
+
+.stats .section-loading{
+  grid-column:1 / -1;
+  min-height:120px;
+}
+
+@media (max-width: 1000px){
+  .stats{
+    grid-template-columns:repeat(2, 1fr);
+  }
+
+  .upcoming-item{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media (max-width: 650px){
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .upcoming-item{
+    grid-template-columns:1fr;
+  }
 }

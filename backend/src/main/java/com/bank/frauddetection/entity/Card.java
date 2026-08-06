@@ -6,9 +6,8 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 @Entity
 @Table(name = "cards")
 @Getter
@@ -61,6 +60,7 @@ public class Card {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
+    @Builder.Default
     private List<Transaction> transactions = new ArrayList<>();
 
     @Column(name = "credit_limit")
@@ -71,6 +71,36 @@ public class Card {
 
     @Column(name = "current_balance")
     private BigDecimal currentBalance;
+
+    @Column(name = "billing_cycle_day")
+    private Integer billingCycleDay;
+
+    @Column(name = "payment_due_day")
+    private Integer paymentDueDay;
+
+    @Column(name = "last_statement_date")
+    private LocalDate lastStatementDate;
+
+    @Column(name = "next_statement_date")
+    private LocalDate nextStatementDate;
+
+    @Column(name = "last_payment_date")
+    private LocalDate lastPaymentDate;
+
+    @Column(name = "next_payment_due_date")
+    private LocalDate nextPaymentDueDate;
+
+    @Column(name = "current_outstanding_balance")
+    private BigDecimal currentOutstandingBalance;
+
+    @Column(name = "minimum_amount_due")
+    private BigDecimal minimumAmountDue;
+
+    @Column(name = "interest_rate")
+    private BigDecimal interestRate;
+
+    @Column(name = "late_fee")
+    private BigDecimal lateFee;
 
     @Enumerated(EnumType.STRING)
     private CardType cardType;

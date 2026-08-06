@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -22,5 +23,15 @@ public class CardResponse {
     private BigDecimal currentBalance;
     private BigDecimal availableCredit;
     private CardType cardType;
+    private Integer billingCycleDay;
+    private Integer paymentDueDay;
+    private LocalDate lastStatementDate;
+    private LocalDate nextStatementDate;
+    private LocalDate lastPaymentDate;
+    private LocalDate nextPaymentDueDate;
+    private BigDecimal currentOutstandingBalance;
+    private BigDecimal minimumAmountDue;
+    private BigDecimal interestRate;
+    private BigDecimal lateFee;
 
 }

@@ -5,12 +5,12 @@ header{
   right:0;
   z-index:999;
   height:80px;
-  background:#fff;
+  background:var(--app-surface);
   display:flex;
   justify-content:space-between;
   align-items:center;
   padding:0 30px;
-  box-shadow:0 10px 25px rgba(15,23,42,.08);
+  box-shadow:var(--app-shadow);
 }
 
 header h2{
@@ -21,7 +21,7 @@ header h2{
 
 header p{
   margin-top:5px;
-  color:#64748b;
+  color:var(--app-muted);
 }
 
 .right{
@@ -30,27 +30,31 @@ header p{
   gap:15px;
 }
 
-.notification-btn{
+.notification-btn,
+.theme-btn{
   width:46px!important;
   height:46px!important;
   border-radius:50%;
-  background:#f8fafc;
+  background:var(--app-control-bg);
+  color:var(--app-text);
 }
 
-.notification-btn:hover{
-  background:#e2e8f0;
+.notification-btn:hover,
+.theme-btn:hover{
+  background:var(--app-control-hover);
 }
 
 .profile-btn{
   height:46px;
   border-radius:24px!important;
-  background:#f8fafc;
+  background:var(--app-control-bg);
+  color:var(--app-text)!important;
   padding:0 18px!important;
   font-weight:600;
 }
 
 .profile-btn:hover{
-  background:#e2e8f0;
+  background:var(--app-control-hover);
 }
 
 .profile-box{
@@ -64,7 +68,7 @@ header p{
 
 .profile-box p{
   margin:8px 0;
-  color:#64748b;
+  color:var(--app-muted);
 }
 
 .profile-box span{
@@ -91,7 +95,7 @@ header p{
   margin-top:4px;
   line-height:1.5;
   white-space:normal;
-  color:#64748b;
+  color:var(--app-muted);
 }
 
 .menu-title{
@@ -104,6 +108,14 @@ header p{
   width:460px;
   padding:40px;
   text-align:center;
+}
+
+.menu-loading{
+  width:460px;
+  padding:32px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
 
 .empty mat-icon{

@@ -11,8 +11,13 @@ export interface Notification {
     | 'CARD_ACTIVATED'
     | 'FRAUD_ALERT'
     | 'FRAUD_APPROVED'
-    | 'FRAUD_REJECTED';
+    | 'FRAUD_REJECTED'
+    | 'PAYMENT_REMINDER';
 
   isRead: boolean;
   createdAt: string;
+  recommendation?: string;
+  daysRemaining?: number;
+  dueDate?: string;
+  outstandingBalance?: number;
 }

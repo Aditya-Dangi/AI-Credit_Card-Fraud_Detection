@@ -107,6 +107,21 @@
   color: #64748b;
 }
 
+.reminder-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.reminder-meta span {
+  background: #fff7ed;
+  border-radius: 10px;
+  color: #9a3412;
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
 .badge {
   background: #2563eb;
   color: white;
@@ -161,6 +176,10 @@
     flex-direction: row;
     width: 100%;
     justify-content: flex-end;
+  }
+
+  .reminder-meta {
+    grid-template-columns: 1fr;
   }
 }
 .cdk-overlay-pane:has(.mat-mdc-menu-panel){

@@ -18,4 +18,6 @@ public interface CardRepository extends JpaRepository<Card, Long> {
     List<Card> findByUserId(Long userId);
 
     Long countByStatus(CardStatus status);
+
+    List<Card> findByStatus(CardStatus status);
 }

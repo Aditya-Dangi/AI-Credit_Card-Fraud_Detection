@@ -1,353 +1,203 @@
 <h1 class="page-title">
-
   Fraud Detection Center
-
 </h1>
 
 <p class="page-subtitle">
-
   AI detected suspicious transactions requiring review.
-
 </p>
 
 @if(loading()){
-
 <div class="loading">
-
   <mat-spinner diameter="60"></mat-spinner>
-
 </div>
-
 } @else {
-
 <div class="stats">
-
   <mat-card class="stat pending">
-
     <mat-icon>
-
       pending_actions
-
     </mat-icon>
-
     <div>
-
       <span>
-
         Pending
-
       </span>
-
       <h2>
-
         {{pendingCount()}}
-
       </h2>
-
     </div>
-
   </mat-card>
 
   <mat-card class="stat approved">
-
     <mat-icon>
-
       verified
-
     </mat-icon>
-
     <div>
-
       <span>
-
         Approved
-
       </span>
-
       <h2>
-
         {{approvedCount()}}
-
       </h2>
-
     </div>
-
   </mat-card>
 
   <mat-card class="stat rejected">
-
     <mat-icon>
-
       block
-
     </mat-icon>
-
     <div>
-
       <span>
-
         Rejected
-
       </span>
-
       <h2>
-
         {{rejectedCount()}}
-
       </h2>
-
     </div>
-
   </mat-card>
-
 </div>
 
 @if(alerts().length===0){
-
 <mat-card class="empty">
-
   <mat-icon>
-
     verified_user
-
   </mat-icon>
-
   <h2>
-
     No Fraud Alerts
-
   </h2>
-
   <p>
-
     Everything looks safe.
-
   </p>
-
 </mat-card>
-
 } @else {
-
 <div class="alerts">
-
   @for(alert of alerts(); track alert.id){
-
   <mat-card class="alert-card">
-
     <div class="header">
-
       <div>
-
         <h2>
-
           Alert #{{alert.id}}
-
         </h2>
-
         <small>
-
           {{alert.createdAt | date:'dd MMM yyyy • hh:mm a'}}
-
         </small>
-
       </div>
-
       <span class="status" [ngClass]="chip(alert.reviewStatus)">
-
         {{alert.reviewStatus}}
-
       </span>
-
     </div>
 
     <div class="body">
-
       <div class="left">
-
         <p>
-
           <strong>
-
             User ID
-
           </strong>
-
           {{alert.userId}}
-
         </p>
-
         <p>
-
           <strong>
-
             Card ID
-
           </strong>
-
           {{alert.cardId}}
-
         </p>
-
         <p>
-
           <strong>
-
             Transaction ID
-
           </strong>
-
           {{alert.transactionId}}
-
         </p>
-
         <p>
-
           <strong>
-
             Reason
-
           </strong>
-
           {{alert.fraudReason}}
-
         </p>
-
       </div>
 
       <div class="right">
-
         <div class="risk-score">
-
           <span>
-
             Risk Score
-
           </span>
-
           <h1>
-
             {{alert.riskScore}}%
-
           </h1>
-
           <mat-progress-bar mode="determinate" [value]="alert.riskScore">
-
           </mat-progress-bar>
-
         </div>
-
         <div class="risk-level" [ngClass]="risk(alert.aiRiskLevel)">
-
           {{alert.aiRiskLevel}} RISK
-
         </div>
-
         <div class="confidence">
-
           AI Confidence
-
           <strong>
-
             {{alert.aiConfidence}}%
-
           </strong>
-
         </div>
-
       </div>
-
     </div>
 
     <mat-divider>
-
     </mat-divider>
 
     <div class="ai-box">
-
       <h3>
-
         AI Explanation
-
       </h3>
-
       <p>
-
         {{alert.aiExplanation}}
-
       </p>
-
       <h3>
-
         Recommendation
-
       </h3>
-
       <p>
-
         {{alert.aiRecommendation}}
-
       </p>
-
       <small>
-
         Model :
-
         {{alert.aiModel}}
-
       </small>
-
     </div>
 
     <div class="actions">
-
       <button mat-stroked-button (click)="view(alert)">
-
         <mat-icon>
-
           visibility
-
         </mat-icon>
-
         Details
-
       </button>
 
       @if(alert.reviewStatus==='PENDING'){
-
-      <button mat-raised-button color="primary" (click)="approve(alert)">
-
-        <mat-icon>
-
-          check
-
-        </mat-icon>
-
-        Approve
-
+      <button mat-raised-button color="primary" (click)="approve(alert)" [disabled]="actionLoading() !== null">
+        @if(actionLoading()?.id === alert.id && actionLoading()?.action === 'approve'){
+        <mat-spinner diameter="18"></mat-spinner>
+        Approving...
+        } @else {
+        <ng-container>
+          <mat-icon>
+            check
+          </mat-icon>
+          Approve
+        </ng-container>
+        }
       </button>
 
-      <button mat-raised-button color="warn" (click)="reject(alert)">
-
-        <mat-icon>
-
-          block
-
-        </mat-icon>
-
-        Reject & Block Card
-
+      <button mat-raised-button color="warn" (click)="reject(alert)" [disabled]="actionLoading() !== null">
+        @if(actionLoading()?.id === alert.id && actionLoading()?.action === 'reject'){
+        <mat-spinner diameter="18"></mat-spinner>
+        Rejecting...
+        } @else {
+        <ng-container>
+          <mat-icon>
+            block
+          </mat-icon>
+          Reject & Block Card
+        </ng-container>
+        }
       </button>
-
       }
-
     </div>
-
   </mat-card>
-
   }
-
 </div>
-
 }
-
 }

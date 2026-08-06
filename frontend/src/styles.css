@@ -3,8 +3,36 @@ body {
   height: 100%;
   margin: 0;
   font-family: Inter, Roboto, 'Helvetica Neue', sans-serif;
-  background: #f4f7fc;
-  color: #1f2937;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+body {
+  --app-bg: #f4f7fc;
+  --app-surface: #ffffff;
+  --app-surface-soft: #f8fafc;
+  --app-surface-hover: #eff6ff;
+  --app-control-bg: #f8fafc;
+  --app-control-hover: #e2e8f0;
+  --app-text: #1f2937;
+  --app-muted: #64748b;
+  --app-border: #e2e8f0;
+  --app-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  --app-table-head: #0f172a;
+}
+
+body.dark-theme {
+  --app-bg: #0b1120;
+  --app-surface: #111827;
+  --app-surface-soft: #1f2937;
+  --app-surface-hover: #172554;
+  --app-control-bg: #1f2937;
+  --app-control-hover: #334155;
+  --app-text: #e5e7eb;
+  --app-muted: #94a3b8;
+  --app-border: #334155;
+  --app-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  --app-table-head: #020617;
 }
 
 * {
@@ -22,7 +50,7 @@ body {
 }
 
 .page-subtitle {
-  color: #64748b;
+  color: var(--app-muted);
   margin-top: 8px;
 }
 
@@ -31,7 +59,184 @@ body {
 }
 
 .card-shadow {
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--app-shadow);
+}
+
+.mat-mdc-card,
+.mat-mdc-dialog-surface,
+.transaction-card,
+.payment-card,
+.alert-card,
+.admin-card,
+.summary-card,
+.notification-card,
+.card-empty {
+  background: var(--app-surface) !important;
+  color: var(--app-text) !important;
+  box-shadow: var(--app-shadow) !important;
+}
+
+.mat-mdc-menu-panel {
+  background: var(--app-surface) !important;
+  color: var(--app-text) !important;
+}
+
+.mat-mdc-menu-item,
+.mat-mdc-menu-item .mat-icon {
+  color: var(--app-text) !important;
+}
+
+body.dark-theme .mat-mdc-form-field,
+body.dark-theme .mat-mdc-select-value,
+body.dark-theme .mat-mdc-input-element {
+  color: var(--app-text) !important;
+}
+
+body.dark-theme .mat-mdc-text-field-wrapper {
+  background: var(--app-surface-soft);
+}
+
+body.dark-theme .page-title,
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme td,
+body.dark-theme p {
+  color: var(--app-text);
+}
+
+body.dark-theme .page-subtitle,
+body.dark-theme small {
+  color: var(--app-muted);
+}
+
+body.dark-theme table {
+  color: var(--app-text);
+}
+
+body.dark-theme thead {
+  background: var(--app-table-head);
+}
+
+body.dark-theme td,
+body.dark-theme th {
+  border-color: var(--app-border) !important;
+}
+
+body.dark-theme .transaction-row:hover {
+  background: var(--app-surface-hover) !important;
+}
+
+body.dark-theme .merchant-icon,
+body.dark-theme .info-box,
+body.dark-theme .detail-row,
+body.dark-theme .payment-row,
+body.dark-theme .alert-row {
+  background: var(--app-surface-soft) !important;
+}
+
+body.dark-theme .card-selector,
+body.dark-theme .history-card,
+body.dark-theme .statement-card,
+body.dark-theme .panel,
+body.dark-theme .stat,
+body.dark-theme .stat-card,
+body.dark-theme .recent-card,
+body.dark-theme .upcoming-card {
+  background: var(--app-surface) !important;
+  color: var(--app-text) !important;
+}
+
+body.dark-theme .selected,
+body.dark-theme .unread,
+body.dark-theme tbody tr:hover {
+  background: #172554 !important;
+  color: var(--app-text) !important;
+}
+
+body.dark-theme .card-item,
+body.dark-theme .notification-item,
+body.dark-theme .statement-grid div,
+body.dark-theme .ai-box {
+  background: #162033 !important;
+  border-color: #475569 !important;
+  color: var(--app-text) !important;
+}
+
+body.dark-theme .statement-grid span,
+body.dark-theme .summary-card span,
+body.dark-theme .stat-card span,
+body.dark-theme .stat span,
+body.dark-theme .header p,
+body.dark-theme .content small,
+body.dark-theme .risk-score span,
+body.dark-theme .ai-box small,
+body.dark-theme .left p,
+body.dark-theme .alert-row p,
+body.dark-theme .upcoming-item span,
+body.dark-theme .upcoming-item small,
+body.dark-theme th {
+  color: #b6c4d8 !important;
+}
+
+body.dark-theme .content p,
+body.dark-theme .ai-box p,
+body.dark-theme .statement-grid strong,
+body.dark-theme .card-item h3,
+body.dark-theme .left strong,
+body.dark-theme .confidence {
+  color: var(--app-text) !important;
+}
+
+body.dark-theme .card-item {
+  border-color: #94a3b8 !important;
+}
+
+body.dark-theme .selected {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.45) !important;
+}
+
+body.dark-theme thead {
+  background: #020617 !important;
+}
+
+body.dark-theme td {
+  color: #f1f5f9 !important;
+}
+
+body.dark-theme tbody tr {
+  background: transparent !important;
+}
+
+body.dark-theme .recommendation {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+
+body.dark-theme .reminder-meta span {
+  background: #4a2d13 !important;
+  color: #fed7aa !important;
+}
+
+body.dark-theme .upcoming-item {
+  background: #14221b !important;
+}
+
+body.dark-theme .due-red {
+  background: #321719 !important;
+}
+
+body.dark-theme .due-orange {
+  background: #34200f !important;
+}
+
+body.dark-theme .due-yellow {
+  background: #302a11 !important;
+}
+
+body.dark-theme .due-green {
+  background: #13291e !important;
 }
 .notification-panel {
   min-width: 430px !important;

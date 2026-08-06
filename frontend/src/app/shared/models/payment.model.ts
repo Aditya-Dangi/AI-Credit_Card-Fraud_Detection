@@ -5,4 +5,9 @@ export interface Payment {
   paymentTime: string;
   remainingBalance: number;
   availableCredit: number;
+  statementId?: number;
+  minimumDue?: number;
+  outstandingBalance?: number;
+  nextPaymentDueDate?: string;
+  recommendation?: string;
 }

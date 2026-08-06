@@ -274,5 +274,45 @@ public class EmailServiceImpl
         );
     }
 
+    @Override
+    public void sendPaymentReminderEmail(
+            User user,
+            CardStatement statement,
+            String recommendation) {
+
+        Card card = statement.getCard();
+        String lastFour =
+                card.getCardNumber()
+                        .substring(
+                                card.getCardNumber().length() - 4);
+
+        sendEmail(
+                user.getEmail(),
+                "Credit Card Payment Reminder",
+                """
+                Hello %s,
+
+                Card ending ****%s has a payment reminder.
+
+                Statement Date: %s
+                Payment Due Date: %s
+                Outstanding Balance: ₹%s
+                Minimum Due: ₹%s
+                Recommendation: %s
+
+                Please make payment on time to avoid late fees.
+                """
+                        .formatted(
+                                user.getUsername(),
+                                lastFour,
+                                statement.getStatementDate(),
+                                statement.getPaymentDueDate(),
+                                statement.getOutstandingBalance(),
+                                statement.getMinimumDue(),
+                                recommendation
+                        )
+        );
+    }
+
 
 }

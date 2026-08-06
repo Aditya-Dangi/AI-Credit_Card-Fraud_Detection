@@ -10,6 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { finalize } from 'rxjs';
 import { MessageResponse } from '../../../shared/models/message-response.model';
 import { AuthService } from '../../../core/services/auth.service';
 
@@ -74,10 +75,11 @@ export class RegisterComponent {
       password: this.registerForm.value.password!,
     };
 
-    this.authService.register(request).subscribe({
+    this.authService
+      .register(request)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
       next: (response: MessageResponse) => {
-        this.loading.set(false);
-
         this.snackBar.open(response.message, 'Close', {
           duration: 3000,
         });
@@ -86,8 +88,6 @@ export class RegisterComponent {
       },
 
       error: (err) => {
-        this.loading.set(false);
-
         this.snackBar.open(
           err.error?.message ?? 'Registration failed',
 

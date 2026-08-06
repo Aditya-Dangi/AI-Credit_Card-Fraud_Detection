@@ -4,6 +4,8 @@ import com.bank.frauddetection.entity.NotificationType;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -17,4 +19,8 @@ public class NotificationResponse {
     private NotificationType type;
     private Boolean isRead;
     private LocalDateTime createdAt;
+    private String recommendation;
+    private Integer daysRemaining;
+    private LocalDate dueDate;
+    private BigDecimal outstandingBalance;
 }

@@ -18,6 +18,27 @@ public class PaymentController {
         return paymentService.makePayment(request);
     }
 
+    @PostMapping("/pay-minimum")
+    public PaymentResponse payMinimum(
+            @RequestBody PaymentRequest request) {
+
+        return paymentService.payMinimum(request.getCardId());
+    }
+
+    @PostMapping("/pay-full")
+    public PaymentResponse payFull(
+            @RequestBody PaymentRequest request) {
+
+        return paymentService.payFull(request.getCardId());
+    }
+
+    @PostMapping("/custom")
+    public PaymentResponse payCustom(
+            @RequestBody PaymentRequest request) {
+
+        return paymentService.payCustom(request);
+    }
+
     @GetMapping
     public List<PaymentResponse> getMyPayments() {
         return paymentService.getMyPayments();

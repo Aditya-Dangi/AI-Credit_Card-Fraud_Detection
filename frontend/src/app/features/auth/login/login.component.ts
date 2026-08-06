@@ -10,6 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { finalize } from 'rxjs';
 
 import { AuthService } from '../../../core/services/auth.service';
 import { SessionService } from '../../../core/session/session.service';
@@ -61,10 +62,11 @@ export class LoginComponent {
       password: this.loginForm.value.password!,
     };
 
-    this.authService.login(request).subscribe({
+    this.authService
+      .login(request)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
       next: (response) => {
-        this.loading.set(false);
-
         this.sessionService.createSession(response);
 
         this.snackBar.open('Login successful 👋', 'Close', {
@@ -75,8 +77,6 @@ export class LoginComponent {
       },
 
       error: (err) => {
-        this.loading.set(false);
-
         this.snackBar.open(err.error?.message ?? 'Invalid email or password', 'Close', {
           duration: 3500,
         });
