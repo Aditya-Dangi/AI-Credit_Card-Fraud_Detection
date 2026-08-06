@@ -29,6 +29,18 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
         SELECT COALESCE(SUM(t.amount),0)
         FROM Transaction t
         WHERE t.card.id = :cardId
+        AND t.transactionTime BETWEEN :start AND :end
+        AND t.status = 'SUCCESS'
+    """)
+    BigDecimal getSuccessfulSpendingBetween(
+            Long cardId,
+            LocalDateTime start,
+            LocalDateTime end);
+
+    @Query("""
+        SELECT COALESCE(SUM(t.amount),0)
+        FROM Transaction t
+        WHERE t.card.id = :cardId
         AND YEAR(t.transactionTime) = :year
         AND MONTH(t.transactionTime) = :month
         AND t.status = 'SUCCESS'

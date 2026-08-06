@@ -1,6 +1,7 @@
 package com.bank.frauddetection.service;
 
 import com.bank.frauddetection.entity.Card;
+import com.bank.frauddetection.entity.CardStatement;
 import com.bank.frauddetection.entity.FraudAlert;
 import com.bank.frauddetection.entity.Payment;
 import com.bank.frauddetection.entity.Transaction;
@@ -45,4 +46,9 @@ public interface EmailService {
     void sendFraudRejectedEmail(
             User user,
             FraudAlert fraudAlert);
+
+    void sendPaymentReminderEmail(
+            User user,
+            CardStatement statement,
+            String recommendation);
 }

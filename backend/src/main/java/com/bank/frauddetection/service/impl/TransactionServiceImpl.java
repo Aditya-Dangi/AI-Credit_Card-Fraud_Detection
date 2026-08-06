@@ -89,9 +89,14 @@ public class TransactionServiceImpl implements TransactionService {
                 card.getCurrentBalance()
                         .add(request.getAmount()));
 
+        card.setCurrentOutstandingBalance(
+                safeAmount(card.getCurrentOutstandingBalance())
+                        .add(request.getAmount()));
+
         card.setAvailableCredit(
                 card.getCreditLimit()
-                        .subtract(card.getCurrentBalance()));
+                        .subtract(
+                                card.getCurrentOutstandingBalance()));
 
         cardRepository.save(card);
 
@@ -272,6 +277,14 @@ public class TransactionServiceImpl implements TransactionService {
         }
 
         return 50;
+    }
+
+    private BigDecimal safeAmount(
+            BigDecimal value) {
+
+        return value == null
+                ? BigDecimal.ZERO
+                : value;
     }
 
     @Override

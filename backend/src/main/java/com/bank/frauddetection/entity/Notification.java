@@ -31,6 +31,18 @@ public class Notification {
             length = 1000)
     private String message;
 
+    @Column(length = 500)
+    private String recommendation;
+
+    @Column(name = "days_remaining")
+    private Integer daysRemaining;
+
+    @Column(name = "due_date")
+    private java.time.LocalDate dueDate;
+
+    @Column(name = "outstanding_balance")
+    private java.math.BigDecimal outstandingBalance;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private NotificationType type;

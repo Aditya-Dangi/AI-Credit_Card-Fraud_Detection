@@ -12,6 +12,8 @@ import com.bank.frauddetection.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -36,6 +38,33 @@ public class NotificationServiceImpl implements NotificationService {
                         .createdAt(
                                 LocalDateTime.now())
                         .build();
+        notificationRepository.save(notification);
+    }
+
+    @Override
+    public void createPaymentReminderNotification(
+            User user,
+            String title,
+            String message,
+            String recommendation,
+            Integer daysRemaining,
+            LocalDate dueDate,
+            BigDecimal outstandingBalance) {
+
+        Notification notification =
+                Notification.builder()
+                        .user(user)
+                        .title(title)
+                        .message(message)
+                        .type(NotificationType.PAYMENT_REMINDER)
+                        .recommendation(recommendation)
+                        .daysRemaining(daysRemaining)
+                        .dueDate(dueDate)
+                        .outstandingBalance(outstandingBalance)
+                        .isRead(false)
+                        .createdAt(LocalDateTime.now())
+                        .build();
+
         notificationRepository.save(notification);
     }
 
@@ -136,6 +165,10 @@ public class NotificationServiceImpl implements NotificationService {
                 .type(notification.getType())
                 .isRead(notification.getIsRead())
                 .createdAt(notification.getCreatedAt())
+                .recommendation(notification.getRecommendation())
+                .daysRemaining(notification.getDaysRemaining())
+                .dueDate(notification.getDueDate())
+                .outstandingBalance(notification.getOutstandingBalance())
                 .build();
     }
 }

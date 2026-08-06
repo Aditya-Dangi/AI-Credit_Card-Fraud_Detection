@@ -16,5 +16,7 @@ public enum NotificationType {
 
     FRAUD_APPROVED,
 
-    FRAUD_REJECTED
+    FRAUD_REJECTED,
+
+    PAYMENT_REMINDER
 }

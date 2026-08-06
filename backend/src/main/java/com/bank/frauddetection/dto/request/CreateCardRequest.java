@@ -11,4 +11,8 @@ import java.math.BigDecimal;
 public class CreateCardRequest {
     private BigDecimal creditLimit;
     private CardType cardType;
+    private Integer billingCycleDay;
+    private Integer paymentDueDay;
+    private BigDecimal interestRate;
+    private BigDecimal lateFee;
 }
