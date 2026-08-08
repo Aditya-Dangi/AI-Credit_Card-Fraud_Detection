@@ -1,0 +1,13 @@
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a routerLink="/dashboard" class="crumb-link home">Dashboard</a>
+
+  @for (crumb of crumbs(); track crumb.url; let last = $last) {
+    <span class="sep">/</span>
+
+    @if (last) {
+      <span class="crumb-current">{{ crumb.label }}</span>
+    } @else {
+      <a [routerLink]="crumb.url" class="crumb-link">{{ crumb.label }}</a>
+    }
+  }
+</nav>

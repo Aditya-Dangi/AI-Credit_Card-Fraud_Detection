@@ -7,6 +7,8 @@ import { FraudAlertService } from './fraud-alert.service';
 
 import { Dashboard } from '../../shared/models/dashboard.model';
 
+import { environment } from '../../../environments/environment';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -21,7 +23,7 @@ export class DashboardService {
     return forkJoin({
       cards: this.cardService.getMyCards(),
 
-      alerts: this.fraudAlertService.getPending(),
+      alerts: this.fraudAlertService.getMyPending(),
     }).pipe(
       map(({ cards, alerts }) => ({
         totalCards: cards.length,
@@ -36,6 +38,6 @@ export class DashboardService {
   }
 
   getAdminDashboard(): Observable<Dashboard> {
-    return this.http.get<Dashboard>('http://localhost:8080/api/admin/dashboard');
+    return this.http.get<Dashboard>(`${environment.apiUrl}/admin/dashboard`);
   }
 }

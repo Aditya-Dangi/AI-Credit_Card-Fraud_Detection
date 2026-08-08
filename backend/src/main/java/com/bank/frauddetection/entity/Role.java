@@ -1,6 +1,11 @@
 package com.bank.frauddetection.entity;
 
 public enum Role {
+    SUPER_ADMIN,
     ADMIN,
-    CUSTOMER
+    CUSTOMER;
+
+    public boolean isAdministrator() {
+        return this == ADMIN || this == SUPER_ADMIN;
+    }
 }

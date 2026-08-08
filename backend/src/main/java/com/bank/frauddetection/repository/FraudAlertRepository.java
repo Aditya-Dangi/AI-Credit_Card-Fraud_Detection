@@ -12,4 +12,6 @@ public interface FraudAlertRepository extends JpaRepository<FraudAlert, Long> {
     List<FraudAlert> findByReviewStatus(String reviewStatus);
 
     Long countByReviewStatus(String reviewStatus);
+
+    List<FraudAlert> findByUserIdAndReviewStatus(Long userId, String reviewStatus);
 }

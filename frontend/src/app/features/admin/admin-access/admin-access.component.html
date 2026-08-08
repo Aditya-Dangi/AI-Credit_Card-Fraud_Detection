@@ -1,0 +1,100 @@
+<h1 class="page-title">Administrator Access</h1>
+
+<p class="page-subtitle">Request elevated permissions, or check the status of a request.</p>
+
+@if (loading()) {
+  <div class="loading">
+    <mat-spinner diameter="60"></mat-spinner>
+  </div>
+} @else if (status(); as s) {
+  <mat-card class="access-card">
+    <div class="status-row">
+      <span class="label">Current status</span>
+
+      <span [class]="statusClass()">{{ statusLabel() }}</span>
+    </div>
+
+    @if (s.requestedAt) {
+      <div class="meta-row">
+        <mat-icon>schedule</mat-icon>
+
+        <span>Requested {{ s.requestedAt | date: 'medium' }}</span>
+      </div>
+    }
+
+    @if (s.reviewedAt) {
+      <div class="meta-row">
+        <mat-icon>gavel</mat-icon>
+
+        <span>Reviewed {{ s.reviewedAt | date: 'medium' }}</span>
+      </div>
+    }
+
+    @if (s.decisionNote) {
+      <div class="meta-row note">
+        <mat-icon>sticky_note_2</mat-icon>
+
+        <span>{{ s.decisionNote }}</span>
+      </div>
+    }
+
+    @if (s.administrator) {
+      <p class="hint success">
+        You already have administrator permissions. Manage incoming requests from the
+        <strong>Admin Requests</strong> page.
+      </p>
+    } @else if (s.requestStatus === 'PENDING') {
+      <p class="hint">
+        Your request is queued for review. An existing administrator must approve it before your
+        permissions change.
+      </p>
+    } @else {
+      @if (s.bootstrapAvailable) {
+        <p class="hint warn">
+          <mat-icon inline>info</mat-icon>
+          This system has no administrators yet. The first approved request becomes the
+          <strong>super administrator</strong>, and this one-time bootstrap then closes permanently.
+        </p>
+      }
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Reason (optional)</mat-label>
+
+        <textarea
+          matInput
+          rows="3"
+          maxlength="500"
+          [(ngModel)]="reason"
+          placeholder="Why do you need administrator access?"
+        ></textarea>
+      </mat-form-field>
+
+      @if (s.bootstrapTokenRequired) {
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Bootstrap token</mat-label>
+
+          <input matInput type="password" [(ngModel)]="bootstrapToken" />
+
+          <mat-hint>Required by this deployment to claim the first administrator.</mat-hint>
+        </mat-form-field>
+      }
+
+      <button
+        mat-flat-button
+        color="primary"
+        class="submit"
+        [disabled]="submitting() || !s.canRequest"
+        (click)="submit()"
+      >
+        @if (submitting()) {
+          <mat-spinner diameter="20"></mat-spinner>
+        } @else {
+          <ng-container>
+            <mat-icon>admin_panel_settings</mat-icon>
+            {{ s.bootstrapAvailable ? 'Claim super administrator' : 'Request admin access' }}
+          </ng-container>
+        }
+      </button>
+    }
+  </mat-card>
+}

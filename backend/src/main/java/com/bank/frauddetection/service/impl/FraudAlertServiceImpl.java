@@ -34,7 +34,7 @@ public class FraudAlertServiceImpl implements FraudAlertService {
     public List<FraudAlertResponse> getAllAlerts() {
         User currentUser =
                 userService.getCurrentUser();
-        if(currentUser.getRole() != Role.ADMIN){
+        if(!currentUser.getRole().isAdministrator()){
             throw new AccessDeniedException(
                     "Only admins can review fraud alerts");
         }
@@ -50,13 +50,25 @@ public class FraudAlertServiceImpl implements FraudAlertService {
         User currentUser =
                 userService.getCurrentUser();
 
-        if(currentUser.getRole() != Role.ADMIN){
+        if(!currentUser.getRole().isAdministrator()){
             throw new AccessDeniedException(
                     "Only admins can review fraud alerts");
         }
 
         return fraudAlertRepository
                 .findByReviewStatus("PENDING")
+                .stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public List<FraudAlertResponse> getMyPendingAlerts() {
+
+        User currentUser = userService.getCurrentUser();
+
+        return fraudAlertRepository
+                .findByUserIdAndReviewStatus(currentUser.getId(), "PENDING")
                 .stream()
                 .map(this::mapToResponse)
                 .toList();
@@ -83,7 +95,7 @@ public class FraudAlertServiceImpl implements FraudAlertService {
         User currentUser =
                 userService.getCurrentUser();
 
-        if (currentUser.getRole() != Role.ADMIN) {
+        if (!currentUser.getRole().isAdministrator()) {
             throw new AccessDeniedException(
                     "Only admins can review fraud alerts");
         }
@@ -125,7 +137,7 @@ public class FraudAlertServiceImpl implements FraudAlertService {
         User currentUser =
                 userService.getCurrentUser();
 
-        if (currentUser.getRole() != Role.ADMIN) {
+        if (!currentUser.getRole().isAdministrator()) {
             throw new AccessDeniedException(
                     "Only admins can review fraud alerts");
         }

@@ -1,0 +1,315 @@
+<div class="landing">
+
+  <!-- NAVBAR -->
+  <header class="lnav">
+    <div class="lnav-inner">
+      <div class="brand">
+        <div class="brand-icon">💳</div>
+        <span>AI BANK</span>
+      </div>
+
+      <nav class="lnav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it Works</a>
+        <a href="#dashboard-preview">Dashboard</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="lnav-actions">
+        <a routerLink="/login" class="btn btn-ghost">Login</a>
+        <a routerLink="/register" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="particles"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">✨ Powered by AI Risk Intelligence</div>
+
+      <h1>AI Powered Smart Banking</h1>
+
+      <p class="hero-subtitle">
+        Secure payments, intelligent fraud detection, smart spending analytics, and seamless
+        banking — all powered by AI.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/register" class="btn btn-primary btn-lg">Get Started</a>
+        <a routerLink="/login" class="btn btn-ghost btn-lg">Login</a>
+        <button type="button" class="btn btn-outline btn-lg" (click)="scrollToPreview()">
+          <mat-icon>play_circle</mat-icon>
+          View Demo
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="glass-card floating card-1">
+        <mat-icon>credit_card</mat-icon>
+        <div>
+          <strong>AI VISA •••• 4831</strong>
+          <small>Active · ₹2,45,000 available</small>
+        </div>
+      </div>
+
+      <div class="glass-card floating card-2">
+        <mat-icon class="ok">verified</mat-icon>
+        <div>
+          <strong>Transaction Verified</strong>
+          <small>Risk score 0.02 · Safe</small>
+        </div>
+      </div>
+
+      <div class="glass-card floating card-3">
+        <mat-icon class="warn">warning</mat-icon>
+        <div>
+          <strong>Fraud Alert Flagged</strong>
+          <small>Unusual location detected</small>
+        </div>
+      </div>
+
+      <div class="mockup-card">
+        <div class="mockup-header">
+          <span>Dashboard</span>
+          <mat-icon>more_horiz</mat-icon>
+        </div>
+        <div class="mockup-chart">
+          <div class="bar" style="height: 30%"></div>
+          <div class="bar" style="height: 55%"></div>
+          <div class="bar" style="height: 40%"></div>
+          <div class="bar" style="height: 80%"></div>
+          <div class="bar" style="height: 60%"></div>
+          <div class="bar" style="height: 90%"></div>
+          <div class="bar" style="height: 50%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-head reveal">
+      <h2>Everything your money needs</h2>
+      <p>A complete AI-powered banking toolkit, built for security and clarity.</p>
+    </div>
+
+    <div class="feature-grid">
+      @for (feature of features; track feature.title) {
+        <div class="feature-card glass reveal">
+          <div class="feature-icon">
+            <mat-icon>{{ feature.icon }}</mat-icon>
+          </div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" #statsSection>
+    <div class="stats-grid">
+      @for (stat of stats(); track stat.label) {
+        <div class="stat-item reveal">
+          <div class="stat-value">
+            {{ stat.value }}{{ stat.suffix }}
+          </div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-head reveal">
+      <h2>How it works</h2>
+      <p>From sign-up to secure spending in three steps.</p>
+    </div>
+
+    <div class="timeline">
+      @for (step of steps; track step.title; let i = $index; let last = $last) {
+        <div class="timeline-step reveal">
+          <div class="step-marker">
+            <mat-icon>{{ step.icon }}</mat-icon>
+          </div>
+          <div class="step-body">
+            <span class="step-number">Step {{ i + 1 }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+          @if (!last) {
+            <div class="step-connector"></div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- DASHBOARD PREVIEW -->
+  <section class="dashboard-preview" id="dashboard-preview">
+    <div class="section-head reveal">
+      <h2>A dashboard that thinks ahead</h2>
+      <p>Charts, alerts, and analytics — all in one clean, glass-panel view.</p>
+    </div>
+
+    <div class="preview-grid reveal">
+      <div class="preview-card glass big">
+        <div class="preview-title">Monthly Spending</div>
+        <div class="mockup-chart lg">
+          <div class="bar" style="height: 35%"></div>
+          <div class="bar" style="height: 60%"></div>
+          <div class="bar" style="height: 45%"></div>
+          <div class="bar" style="height: 85%"></div>
+          <div class="bar" style="height: 65%"></div>
+          <div class="bar" style="height: 95%"></div>
+          <div class="bar" style="height: 55%"></div>
+          <div class="bar" style="height: 40%"></div>
+        </div>
+      </div>
+
+      <div class="preview-card glass">
+        <div class="preview-title">Fraud Alerts</div>
+        <div class="mini-row"><mat-icon class="warn">warning</mat-icon> Unusual login location</div>
+        <div class="mini-row"><mat-icon class="ok">verified</mat-icon> Transaction cleared</div>
+        <div class="mini-row"><mat-icon class="warn">warning</mat-icon> High-value transfer</div>
+      </div>
+
+      <div class="preview-card glass">
+        <div class="preview-title">Recent Transactions</div>
+        <div class="mini-row"><span>Flipkart</span><strong>₹6,000</strong></div>
+        <div class="mini-row"><span>Amazon</span><strong>₹1,240</strong></div>
+        <div class="mini-row"><span>Swiggy</span><strong>₹560</strong></div>
+      </div>
+
+      <div class="preview-card glass">
+        <div class="preview-title">Notifications</div>
+        <div class="mini-row"><mat-icon>payments</mat-icon> Payment due in 3 days</div>
+        <div class="mini-row"><mat-icon>credit_card</mat-icon> New card issued</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-head reveal">
+      <h2>Trusted by thousands</h2>
+      <p>What our customers say about banking with AI Bank.</p>
+    </div>
+
+    <div class="carousel reveal">
+      <button type="button" class="carousel-nav prev" (click)="prevTestimonial()">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+
+      <div class="testimonial-card glass">
+        @let t = testimonials[activeTestimonial()];
+        <div class="stars">
+          @for (s of [1, 2, 3, 4, 5]; track s) {
+            <mat-icon [class.filled]="s <= t.rating">star</mat-icon>
+          }
+        </div>
+        <p class="quote">"{{ t.quote }}"</p>
+        <div class="author">
+          <div class="avatar">{{ t.name.charAt(0) }}</div>
+          <div>
+            <strong>{{ t.name }}</strong>
+            <small>{{ t.role }} · {{ t.bank }}</small>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="carousel-nav next" (click)="nextTestimonial()">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+
+    <div class="carousel-dots">
+      @for (t of testimonials; track t.name; let i = $index) {
+        <button
+          type="button"
+          class="dot"
+          [class.active]="i === activeTestimonial()"
+          (click)="setTestimonial(i)"
+        ></button>
+      }
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="section-head reveal">
+      <h2>Frequently asked questions</h2>
+    </div>
+
+    <div class="faq-list reveal">
+      @for (item of faqs(); track item.question; let i = $index) {
+        <div class="faq-item" [class.open]="item.open">
+          <button type="button" class="faq-question" (click)="toggleFaq(i)">
+            <span>{{ item.question }}</span>
+            <mat-icon>expand_more</mat-icon>
+          </button>
+
+          @if (item.open) {
+            <div class="faq-answer">{{ item.answer }}</div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-icon">💳</div>
+          <span>AI BANK</span>
+        </div>
+        <p>Premium AI-powered banking for the modern customer.</p>
+
+        <div class="socials">
+          <a href="#" aria-label="Twitter"><mat-icon>public</mat-icon></a>
+          <a href="#" aria-label="LinkedIn"><mat-icon>work</mat-icon></a>
+          <a href="#" aria-label="GitHub"><mat-icon>code</mat-icon></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#features">Features</a>
+        <a href="#">Pricing</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+
+      <div class="footer-col newsletter">
+        <h4>Stay updated</h4>
+        <p>Product news, no spam.</p>
+        <div class="newsletter-input">
+          <input type="email" placeholder="you@email.com" />
+          <button type="button"><mat-icon>send</mat-icon></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {{ ' ' }}2026 AI Bank. All rights reserved.</span>
+    </div>
+  </footer>
+
+</div>

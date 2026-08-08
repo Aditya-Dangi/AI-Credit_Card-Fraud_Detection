@@ -490,7 +490,7 @@ public class BillingServiceImpl implements BillingService {
                                         "Card not found"));
 
         User currentUser = userService.getCurrentUser();
-        if (currentUser.getRole() != Role.ADMIN
+        if (!currentUser.getRole().isAdministrator()
                 && !card.getUser().getId()
                 .equals(currentUser.getId())) {
             throw new AccessDeniedException(
