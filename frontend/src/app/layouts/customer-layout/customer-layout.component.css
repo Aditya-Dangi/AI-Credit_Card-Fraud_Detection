@@ -8,13 +8,15 @@
 
 .content{
 
-  margin-left:270px;
+  margin-left:var(--sidebar-w, 270px);
 
   min-height:100vh;
 
   display:flex;
 
   flex-direction:column;
+
+  transition:margin-left 0.28s cubic-bezier(0.4,0,0.2,1);
 
 }
 
@@ -25,5 +27,15 @@
   padding:110px 24px 24px;
 
   overflow-y:auto;
+
+}
+
+@media (max-width: 900px){
+
+  .content{
+
+    margin-left:0;
+
+  }
 
 }

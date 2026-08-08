@@ -7,9 +7,8 @@ import { API } from '../config/api.config';
 import { LoginRequest, RegisterRequest } from '../../shared/models/auth-request.model';
 import { AuthResponse } from '../../shared/models/auth.model';
 import { MessageResponse } from '../../shared/models/message-response.model';
-@Injectable({
-  providedIn: 'root',
-})
+import { CurrentUser } from '../../shared/models/current-user.model';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -22,5 +21,10 @@ export class AuthService {
 
   register(request: RegisterRequest): Observable<MessageResponse> {
     return this.http.post<MessageResponse>(`${API.AUTH}/register`, request);
+  }
+
+  /** Current identity from the database, used to pick up a role changed after login. */
+  me(): Observable<CurrentUser> {
+    return this.http.get<CurrentUser>(`${API.AUTH}/me`);
   }
 }

@@ -1,7 +1,7 @@
 header{
   position:fixed;
   top:0;
-  left:270px;
+  left:var(--sidebar-w, 270px);
   right:0;
   z-index:999;
   height:80px;
@@ -9,25 +9,41 @@ header{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:20px;
   padding:0 30px;
   box-shadow:var(--app-shadow);
+  transition:left 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+
+.left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:0;
 }
 
 header h2{
   margin:0;
-  font-size:28px;
+  font-size:22px;
   font-weight:700;
+  white-space:nowrap;
 }
 
-header p{
-  margin-top:5px;
-  color:var(--app-muted);
+.hamburger-btn{
+  display:none;
+}
+
+.header-search{
+  flex:1;
+  display:flex;
+  justify-content:center;
 }
 
 .right{
   display:flex;
   align-items:center;
-  gap:15px;
+  gap:12px;
+  flex-shrink:0;
 }
 
 .notification-btn,
@@ -122,4 +138,35 @@ header p{
   font-size:50px;
   width:50px;
   height:50px;
+}
+
+.lang-btn{
+  width:46px!important;
+  height:46px!important;
+  border-radius:50%;
+  background:var(--app-control-bg);
+  color:var(--app-text);
+}
+
+.lang-btn:hover{
+  background:var(--app-control-hover);
+}
+
+@media (max-width: 900px){
+  header{
+    left:0!important;
+    padding:0 16px;
+  }
+
+  .hamburger-btn{
+    display:inline-flex;
+  }
+
+  header h2{
+    font-size:17px;
+  }
+
+  .lang-btn{
+    display:none;
+  }
 }

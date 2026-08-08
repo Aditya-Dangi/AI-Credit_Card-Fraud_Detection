@@ -1,0 +1,165 @@
+<h1 class="page-title">Administrator Requests</h1>
+
+<p class="page-subtitle">Review who may hold elevated permissions on this platform.</p>
+
+@if (loading()) {
+  <div class="loading">
+    <mat-spinner diameter="60"></mat-spinner>
+  </div>
+} @else {
+  <mat-tab-group>
+    <mat-tab label="Pending ({{ pending().length }})">
+      @if (pending().length === 0) {
+        <div class="empty">
+          <mat-icon>inbox</mat-icon>
+
+          <p>No requests awaiting review.</p>
+        </div>
+      } @else {
+        <div class="list">
+          @for (request of pending(); track request.id) {
+            <mat-card class="request-card">
+              <div class="who">
+                <div class="avatar">{{ request.username.charAt(0).toUpperCase() }}</div>
+
+                <div>
+                  <div class="name">{{ request.username }}</div>
+
+                  <div class="email">{{ request.email }}</div>
+
+                  <div class="when">Requested {{ request.requestedAt | date: 'medium' }}</div>
+
+                  @if (request.decisionNote) {
+                    <div class="reason">“{{ request.decisionNote }}”</div>
+                  }
+                </div>
+              </div>
+
+              <div class="actions">
+                @if (isSelf(request)) {
+                  <span class="self-note" matTooltip="You cannot decide your own request">
+                    <mat-icon inline>block</mat-icon> Your own request
+                  </span>
+                } @else if (busyId() === request.id) {
+                  <mat-spinner diameter="24"></mat-spinner>
+                } @else {
+                  <button mat-flat-button color="primary" (click)="approve(request)">
+                    <mat-icon>check</mat-icon>
+                    Approve
+                  </button>
+
+                  <button mat-stroked-button color="warn" (click)="reject(request)">
+                    <mat-icon>close</mat-icon>
+                    Reject
+                  </button>
+                }
+              </div>
+            </mat-card>
+          }
+        </div>
+      }
+    </mat-tab>
+
+    <mat-tab label="Administrators ({{ administrators().length }})">
+      @if (administrators().length === 0) {
+        <div class="empty">
+          <mat-icon>shield</mat-icon>
+
+          <p>No administrators recorded.</p>
+        </div>
+      } @else {
+        <div class="list">
+          @for (request of administrators(); track request.id) {
+            <mat-card class="request-card">
+              <div class="who">
+                <div class="avatar admin">{{ request.username.charAt(0).toUpperCase() }}</div>
+
+                <div>
+                  <div class="name">
+                    {{ request.username }}
+
+                    <span class="role-chip" [class.super]="request.currentRole === 'SUPER_ADMIN'">
+                      {{ request.currentRole === 'SUPER_ADMIN' ? 'Super Admin' : 'Admin' }}
+                    </span>
+
+                    @if (request.bootstrap) {
+                      <span class="role-chip bootstrap">Bootstrap</span>
+                    }
+                  </div>
+
+                  <div class="email">{{ request.email }}</div>
+
+                  <div class="when">
+                    Approved {{ request.reviewedAt | date: 'medium' }}
+
+                    @if (request.reviewedByUsername) {
+                      by {{ request.reviewedByUsername }}
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <div class="actions">
+                @if (busyId() === request.id) {
+                  <mat-spinner diameter="24"></mat-spinner>
+                } @else if (canRevoke(request)) {
+                  <button mat-stroked-button color="warn" (click)="revoke(request)">
+                    <mat-icon>remove_moderator</mat-icon>
+                    Revoke
+                  </button>
+                } @else {
+                  <span class="self-note">
+                    <mat-icon inline>lock</mat-icon>
+                    {{ isSelf(request) ? 'You' : 'Protected' }}
+                  </span>
+                }
+              </div>
+            </mat-card>
+          }
+        </div>
+      }
+    </mat-tab>
+
+    <mat-tab label="History ({{ history().length }})">
+      @if (history().length === 0) {
+        <div class="empty">
+          <mat-icon>history</mat-icon>
+
+          <p>Nothing declined or revoked yet.</p>
+        </div>
+      } @else {
+        <div class="list">
+          @for (request of history(); track request.id) {
+            <mat-card class="request-card muted">
+              <div class="who">
+                <div class="avatar">{{ request.username.charAt(0).toUpperCase() }}</div>
+
+                <div>
+                  <div class="name">
+                    {{ request.username }}
+
+                    <span class="role-chip rejected">{{ request.status }}</span>
+                  </div>
+
+                  <div class="email">{{ request.email }}</div>
+
+                  <div class="when">
+                    {{ request.reviewedAt | date: 'medium' }}
+
+                    @if (request.reviewedByUsername) {
+                      by {{ request.reviewedByUsername }}
+                    }
+                  </div>
+
+                  @if (request.decisionNote) {
+                    <div class="reason">“{{ request.decisionNote }}”</div>
+                  }
+                </div>
+              </div>
+            </mat-card>
+          }
+        </div>
+      }
+    </mat-tab>
+  </mat-tab-group>
+}

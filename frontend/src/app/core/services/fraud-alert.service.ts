@@ -4,13 +4,15 @@ import { Observable } from 'rxjs';
 
 import { FraudAlert } from '../../shared/models/fraud-alert.model';
 
+import { environment } from '../../../environments/environment';
+
 @Injectable({
   providedIn: 'root',
 })
 export class FraudAlertService {
   private http = inject(HttpClient);
 
-  private api = 'http://localhost:8080/api/fraud-alerts';
+  private api = `${environment.apiUrl}/fraud-alerts`;
 
   getAll() {
     return this.http.get<FraudAlert[]>(this.api);
@@ -18,6 +20,10 @@ export class FraudAlertService {
 
   getPending() {
     return this.http.get<FraudAlert[]>(`${this.api}/pending`);
+  }
+
+  getMyPending() {
+    return this.http.get<FraudAlert[]>(`${this.api}/my-pending`);
   }
 
   approve(id: number) {

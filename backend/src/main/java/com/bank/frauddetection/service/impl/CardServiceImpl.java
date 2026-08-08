@@ -104,7 +104,7 @@ public class CardServiceImpl implements CardService {
     @Override
     public List<CardResponse> getAllCards() {
         User currentUser = userService.getCurrentUser();
-        if(currentUser.getRole() != Role.ADMIN){
+        if(!currentUser.getRole().isAdministrator()){
             throw new AccessDeniedException(
                     "Only admins can view all cards");
         }
@@ -233,7 +233,7 @@ public class CardServiceImpl implements CardService {
         User currentUser =
                 userService.getCurrentUser();
 
-        if (currentUser.getRole() == Role.ADMIN) {
+        if (currentUser.getRole().isAdministrator()) {
             return;
         }
 

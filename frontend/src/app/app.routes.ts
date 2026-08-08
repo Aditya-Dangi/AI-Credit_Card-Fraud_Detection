@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { authGuard } from './core/guards/auth.guard';
+import { adminGuard } from './core/guards/admin.guard';
 import { CustomerLayoutComponent } from './layouts/customer-layout/customer-layout.component';
 import { MyCardsComponent } from './features/cards/my-cards/my-cards.component';
 import { TransactionsComponent } from './features/transactions/transactions.component';
@@ -12,6 +13,12 @@ import { AdminDashboardComponent } from './features/admin/admin-dashboard/admin-
 export const routes: Routes = [
   {
     path: '',
+    loadComponent: () =>
+      import('./features/landing/landing.component').then((m) => m.LandingComponent),
+  },
+
+  {
+    path: 'login',
     component: LoginComponent,
   },
 
@@ -51,8 +58,24 @@ export const routes: Routes = [
         component: FraudAlertsComponent,
       },
       {
+        path: 'admin-access',
+        loadComponent: () =>
+          import('./features/admin/admin-access/admin-access.component').then(
+            (m) => m.AdminAccessComponent,
+          ),
+      },
+      {
         path: 'admin/dashboard',
         component: AdminDashboardComponent,
+        canActivate: [adminGuard],
+      },
+      {
+        path: 'admin/requests',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+          import('./features/admin/admin-requests/admin-requests.component').then(
+            (m) => m.AdminRequestsComponent,
+          ),
       },
     ],
   },
