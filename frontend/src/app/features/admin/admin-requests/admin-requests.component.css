@@ -1,0 +1,172 @@
+.page-title {
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  color: var(--mat-sys-on-surface-variant, #6b7280);
+  margin-bottom: 20px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 4px;
+}
+
+.request-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  flex-wrap: wrap;
+}
+
+.request-card.muted {
+  opacity: 0.75;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 18px;
+  background: #e0e7ff;
+  color: #3730a3;
+  flex-shrink: 0;
+}
+
+.avatar.admin {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.email {
+  font-size: 13px;
+  color: var(--mat-sys-on-surface-variant, #6b7280);
+}
+
+.when {
+  font-size: 12px;
+  color: var(--mat-sys-on-surface-variant, #9ca3af);
+  margin-top: 2px;
+}
+
+.reason {
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 6px;
+  color: var(--mat-sys-on-surface-variant, #6b7280);
+}
+
+.role-chip {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.role-chip.super {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.role-chip.bootstrap {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.role-chip.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.self-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--mat-sys-on-surface-variant, #9ca3af);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 60px 0;
+  color: var(--mat-sys-on-surface-variant, #9ca3af);
+}
+
+.empty mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .avatar {
+    background: rgba(99, 102, 241, 0.2);
+    color: #a5b4fc;
+  }
+
+  .avatar.admin {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+  }
+
+  .role-chip {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+  }
+
+  .role-chip.super {
+    background: rgba(139, 92, 246, 0.2);
+    color: #c4b5fd;
+  }
+
+  .role-chip.bootstrap {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fcd34d;
+  }
+
+  .role-chip.rejected {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+  }
+}

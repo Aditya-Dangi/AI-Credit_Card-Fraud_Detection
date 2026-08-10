@@ -10,6 +10,8 @@ public interface FraudAlertService {
 
     List<FraudAlertResponse> getPendingAlerts();
 
+    List<FraudAlertResponse> getMyPendingAlerts();
+
     FraudAlertResponse markAsReviewed(
             Long alertId);
 

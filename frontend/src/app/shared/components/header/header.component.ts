@@ -12,8 +12,11 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { SessionService } from '../../../core/session/session.service';
 import { NotificationState } from '../../../core/state/notification-state.service';
+import { LayoutState } from '../../../core/state/layout-state.service';
 import { Notification } from '../../models/notification.model';
 import { ThemeService } from '../../../core/services/theme.service';
+import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
+import { SearchComponent } from '../search/search.component';
 
 @Component({
   selector: 'app-header',
@@ -26,6 +29,8 @@ import { ThemeService } from '../../../core/services/theme.service';
     MatDividerModule,
     MatButtonModule,
     MatProgressSpinnerModule,
+    BreadcrumbComponent,
+    SearchComponent,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
@@ -34,6 +39,7 @@ export class HeaderComponent implements OnInit {
   session = inject(SessionService);
   notificationState = inject(NotificationState);
   theme = inject(ThemeService);
+  layout = inject(LayoutState);
 
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
@@ -77,7 +83,7 @@ export class HeaderComponent implements OnInit {
       duration: 2500,
     });
 
-    this.router.navigate(['/']);
+    this.router.navigate(['/login']);
   }
 
   openNotification(notification: Notification): void {

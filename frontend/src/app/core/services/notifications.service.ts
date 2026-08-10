@@ -4,13 +4,15 @@ import { Observable } from 'rxjs';
 
 import { Notification } from '../../shared/models/notification.model';
 
+import { environment } from '../../../environments/environment';
+
 @Injectable({
   providedIn: 'root',
 })
 export class NotificationService {
   private http = inject(HttpClient);
 
-  private api = 'http://localhost:8080/api/notifications';
+  private api = `${environment.apiUrl}/notifications`;
 
   getNotifications(): Observable<Notification[]> {
     return this.http.get<Notification[]>(this.api);

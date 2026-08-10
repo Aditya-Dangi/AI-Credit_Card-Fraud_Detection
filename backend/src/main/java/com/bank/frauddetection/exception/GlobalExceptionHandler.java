@@ -106,8 +106,10 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex){
+        // Authorization failure, not authentication: the body already said 403, the
+        // HTTP status now agrees.
         return ResponseEntity.status(
-                HttpStatus.UNAUTHORIZED
+                HttpStatus.FORBIDDEN
         ).body(
                 ErrorResponse.builder()
                         .timestamp(LocalDateTime.now())
@@ -132,6 +134,88 @@ public class GlobalExceptionHandler {
                                         "Card Limit Exceeded")
                                 .message(
                                         ex.getMessage())
+                                .build()
+                );
+    }
+
+    @ExceptionHandler(AdminAccessConflictException.class)
+    public ResponseEntity<ErrorResponse>
+    handleAdminAccessConflict(AdminAccessConflictException ex) {
+
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(
+                        ErrorResponse.builder()
+                                .timestamp(LocalDateTime.now())
+                                .status(409)
+                                .error("Admin Access Conflict")
+                                .message(ex.getMessage())
+                                .build()
+                );
+    }
+
+    @ExceptionHandler(InvalidAdminOperationException.class)
+    public ResponseEntity<ErrorResponse>
+    handleInvalidAdminOperation(InvalidAdminOperationException ex) {
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(
+                        ErrorResponse.builder()
+                                .timestamp(LocalDateTime.now())
+                                .status(400)
+                                .error("Invalid Admin Operation")
+                                .message(ex.getMessage())
+                                .build()
+                );
+    }
+
+    @ExceptionHandler(ForbiddenOperationException.class)
+    public ResponseEntity<ErrorResponse>
+    handleForbiddenOperation(ForbiddenOperationException ex) {
+
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(
+                        ErrorResponse.builder()
+                                .timestamp(LocalDateTime.now())
+                                .status(403)
+                                .error("Forbidden")
+                                .message(ex.getMessage())
+                                .build()
+                );
+    }
+
+    @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+    public ResponseEntity<ErrorResponse>
+    handleSpringAccessDenied(
+            org.springframework.security.access.AccessDeniedException ex) {
+
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(
+                        ErrorResponse.builder()
+                                .timestamp(LocalDateTime.now())
+                                .status(403)
+                                .error("Access Denied")
+                                .message("You do not have permission to perform this action")
+                                .build()
+                );
+    }
+
+    @ExceptionHandler(org.springframework.web.bind.MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse>
+    handleValidation(
+            org.springframework.web.bind.MethodArgumentNotValidException ex) {
+
+        String message = ex.getBindingResult().getFieldErrors().stream()
+                .map(error -> error.getField() + ": " + error.getDefaultMessage())
+                .findFirst()
+                .orElse("Validation failed");
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(
+                        ErrorResponse.builder()
+                                .timestamp(LocalDateTime.now())
+                                .status(400)
+                                .error("Validation Failed")
+                                .message(message)
                                 .build()
                 );
     }

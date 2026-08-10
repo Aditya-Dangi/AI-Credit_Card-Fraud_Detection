@@ -33,9 +33,17 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/swagger-ui.html"
                         ).permitAll()
+                        // Container ERROR dispatches land here; without this they are
+                        // re-evaluated as anonymous and mask the real status code.
+                        .requestMatchers("/error").permitAll()
                         .requestMatchers(
                                 "/api/admin/**")
                         .hasRole("ADMIN")
+                        // Self-service admin access: any authenticated user may check
+                        // status or request. The role itself is decided server-side.
+                        .requestMatchers(
+                                "/api/admin-access/**")
+                        .authenticated()
                         .requestMatchers(
                                 "/api/customer/**")
                         .hasAnyRole(

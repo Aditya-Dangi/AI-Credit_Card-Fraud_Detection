@@ -1,0 +1,38 @@
+<div class="search-wrap">
+  <mat-icon class="search-icon">search</mat-icon>
+
+  <input
+    type="text"
+    placeholder="Search cards, transactions, payments..."
+    [ngModel]="query"
+    (ngModelChange)="onInput($event)"
+    (focus)="open.set(query.trim().length > 0)"
+  />
+
+  @if (query) {
+    <button type="button" class="clear-btn" (click)="clear()">
+      <mat-icon>close</mat-icon>
+    </button>
+  }
+
+  @if (open()) {
+    <div class="search-panel">
+      @if (loading()) {
+        <div class="search-state">Searching…</div>
+      } @else if (results().length === 0) {
+        <div class="search-state">No results for "{{ query }}"</div>
+      } @else {
+        @for (result of results(); track result.title + result.subtitle) {
+          <button type="button" class="search-result" (click)="select(result)">
+            <mat-icon>{{ result.icon }}</mat-icon>
+
+            <div class="result-text">
+              <strong>{{ result.title }}</strong>
+              <small>{{ result.subtitle }}</small>
+            </div>
+          </button>
+        }
+      }
+    </div>
+  }
+</div>

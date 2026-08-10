@@ -1,82 +1,70 @@
-<div class="sidebar">
-  <div class="logo">
-    <div class="logo-icon">💳</div>
+@if (layout.mobileOpen()) {
+  <div class="backdrop" (click)="closeMobile()"></div>
+}
 
-    <div>
-      <h2>AI BANK</h2>
-      <small>Fraud Detection</small>
+<aside class="sidebar" [class.collapsed]="layout.collapsed()" [class.mobile-open]="layout.mobileOpen()">
+  <div class="sidebar-top">
+    <div class="logo">
+      <div class="logo-icon">💳</div>
+
+      @if (!layout.collapsed()) {
+        <div class="logo-text">
+          <h2>AI BANK</h2>
+          <small>Fraud Detection</small>
+        </div>
+      }
     </div>
-  </div>
 
-  <mat-nav-list>
-    <!-- DASHBOARD -->
-
-    @if (user?.role === 'CUSTOMER') {
-      <a mat-list-item routerLink="/dashboard" routerLinkActive="active">
-        <mat-icon matListItemIcon>dashboard</mat-icon>
-
-        <span matListItemTitle>Dashboard</span>
-      </a>
-    }
-
-    @if (user?.role === 'ADMIN') {
-      <a mat-list-item routerLink="/admin/dashboard" routerLinkActive="active">
-        <mat-icon matListItemIcon>dashboard</mat-icon>
-
-        <span matListItemTitle>Dashboard</span>
-      </a>
-    }
-
-    <!-- COMMON PAGES -->
-
-    <a mat-list-item routerLink="/cards" routerLinkActive="active">
-      <mat-icon matListItemIcon>credit_card</mat-icon>
-
-      <span matListItemTitle>My Cards</span>
-    </a>
-
-    <a mat-list-item routerLink="/transactions" routerLinkActive="active">
-      <mat-icon matListItemIcon>receipt_long</mat-icon>
-
-      <span matListItemTitle>Transactions</span>
-    </a>
-
-    <a mat-list-item routerLink="/payments" routerLinkActive="active">
-      <mat-icon matListItemIcon>payments</mat-icon>
-
-      <span matListItemTitle>Payments</span>
-    </a>
-
-    <a mat-list-item routerLink="/notifications" routerLinkActive="active">
-      <mat-icon matListItemIcon>notifications</mat-icon>
-
-      <span matListItemTitle>Notifications</span>
-    </a>
-
-    <!-- FRAUD -->
-
-    @if (user?.role === 'CUSTOMER') {
-      <a mat-list-item routerLink="/fraud-alerts" routerLinkActive="active">
-        <mat-icon matListItemIcon>warning</mat-icon>
-
-        <span matListItemTitle>Fraud Alerts</span>
-      </a>
-    }
-
-    @if (user?.role === 'ADMIN') {
-      <a mat-list-item routerLink="/fraud-alerts" routerLinkActive="active">
-        <mat-icon matListItemIcon>admin_panel_settings</mat-icon>
-
-        <span matListItemTitle>Fraud Reviews</span>
-      </a>
-    }
-  </mat-nav-list>
-
-  <div class="bottom">
-    <button mat-flat-button color="primary" class="logout" (click)="logout()">
-      <mat-icon>logout</mat-icon>
-
-      Logout
+    <button
+      type="button"
+      class="collapse-btn"
+      matTooltip="{{ layout.collapsed() ? 'Expand' : 'Collapse' }}"
+      matTooltipPosition="right"
+      (click)="toggleCollapse()"
+    >
+      <mat-icon>{{ layout.collapsed() ? 'chevron_right' : 'chevron_left' }}</mat-icon>
     </button>
   </div>
-</div>
+
+  <nav class="nav">
+    @for (group of groups(); track group.label ?? 'root') {
+      <div class="nav-group">
+        @if (group.label && !layout.collapsed()) {
+          <div class="group-label">{{ group.label }}</div>
+        }
+
+        @for (item of group.items; track item.route) {
+          <a
+            class="nav-item"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            (click)="closeMobile()"
+            [matTooltip]="layout.collapsed() ? item.label : ''"
+            matTooltipPosition="right"
+          >
+            <span class="active-bar"></span>
+            <mat-icon>{{ item.icon }}</mat-icon>
+            @if (!layout.collapsed()) {
+              <span class="nav-label">{{ item.label }}</span>
+            }
+          </a>
+        }
+      </div>
+    }
+  </nav>
+
+  <div class="bottom">
+    <button
+      type="button"
+      class="logout"
+      [matTooltip]="layout.collapsed() ? 'Logout' : ''"
+      matTooltipPosition="right"
+      (click)="logout()"
+    >
+      <mat-icon>logout</mat-icon>
+      @if (!layout.collapsed()) {
+        <span>Logout</span>
+      }
+    </button>
+  </div>
+</aside>

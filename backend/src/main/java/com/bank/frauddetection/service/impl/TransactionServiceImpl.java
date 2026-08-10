@@ -305,8 +305,7 @@ public class TransactionServiceImpl implements TransactionService {
                 .getId()
                 .equals(currentUser.getId())
                 &&
-                currentUser.getRole()
-                        != Role.ADMIN) {
+                !currentUser.getRole().isAdministrator()) {
 
             throw new AccessDeniedException(
                     "Access denied");
@@ -327,8 +326,7 @@ public class TransactionServiceImpl implements TransactionService {
         User currentUser =
                 userService.getCurrentUser();
 
-        if(currentUser.getRole()
-                != Role.ADMIN){
+        if(!currentUser.getRole().isAdministrator()){
 
             throw new AccessDeniedException(
                     "Only admins can filter by status");
@@ -350,8 +348,7 @@ public class TransactionServiceImpl implements TransactionService {
         User currentUser =
                 userService.getCurrentUser();
 
-        if(currentUser.getRole()
-                != Role.ADMIN){
+        if(!currentUser.getRole().isAdministrator()){
 
             throw new AccessDeniedException(
                     "Only admins can search date ranges");
