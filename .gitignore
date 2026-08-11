@@ -40,3 +40,9 @@ dist/
 # Logs
 logs/
 *.log
+
+# Tooling artifacts (not part of the application)
+.codex-artifacts/
+docs/superpowers/
+__pycache__/
+*.pyc
