@@ -1,6 +1,6 @@
 # Credit Card Fraud Detection
 
-A full-stack fraud detection and card management system.
+A full-stack fraud detection and card management system, with a public marketing landing page at `/` and the authenticated app starting at `/login`.
 
 ## Architecture
 
